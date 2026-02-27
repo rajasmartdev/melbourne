@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ballara Receptions — Garden Wedding Venue Melbourne</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rose:     #b5706e;
+      --rose-lt:  #d4a5a3;
+      --blush:    #f7eded;
+      --ivory:    #fdf9f6;
+      --slate:    #2c3042;
+      --slate-md: #4a5068;
+      --mist:     #e8e2da;
+      --taupe:    #9c8f83;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--ivory); color: var(--slate); font-weight: 300; overflow-x: hidden; }
+    h1,h2,h3,h4,h5 { font-family: 'Playfair Display', serif; }
+
+    /* ═══════════════════════════════
+       TOPBAR
+    ═══════════════════════════════ */
+    .topbar {
+      background: var(--slate);
+      padding: .5rem 0;
+      font-size: .72rem;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,.45);
+      text-align: center;
+    }
+    .topbar a { color: var(--rose-lt); text-decoration: none; }
+    .topbar a:hover { color: #fff; }
+
+    /* ═══════════════════════════════
+       NAVBAR — side-pill style
+    ═══════════════════════════════ */
+    .navbar {
+      background: var(--rose);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--mist);
+      padding: 1rem 0;
+      position: sticky; top: 0; z-index: 999;
+    }
+    .navbar-brand {
+      display: flex; align-items: center; gap: .75rem; text-decoration: none;
+    }
+    .brand-icon {
+      width: 38px; height: 38px;
+      background: var(--rose);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #fff;
+      font-size: 1rem;
+    }
+    .brand-text { line-height: 1.1; }
+    .brand-text strong { display: block; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1rem; color: var(--slate); }
+    .brand-text span { font-size: .65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--taupe); }
+    .nav-link {
+      font-size: .78rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--slate-md) !important;
+      font-weight: 400;
+      padding: .4rem .9rem !important;
+      transition: color .25s;
+    }
+    .nav-link:hover { color: var(--rose) !important; }
+    .btn-nav {
+      background: var(--rose);
+      color: #fff !important;
+      border-radius: 100px !important;
+      padding: .45rem 1.4rem !important;
+      font-size: .75rem !important;
+      letter-spacing: 1px;
+      transition: background .3s, transform .2s;
+    }
+    .btn-nav:hover { background: #9d5c5a !important; transform: scale(1.03); }
+
+    /* ═══════════════════════════════
+       SPLIT HERO
+    ═══════════════════════════════ */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 80px);
+    }
+    .hero-left {
+      background: var(--slate);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 70px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left::before {
+      content: 'B';
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 28rem;
+      color: rgba(255,255,255,.025);
+      position: absolute;
+      top: -60px; left: -40px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-size: .68rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--rose-lt); margin-bottom: 1.8rem;
+      opacity: 0; animation: slideRight .8s .2s forwards;
+    }
+    .hero-eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--rose-lt); }
+    .hero-left h1 {
+      font-size: clamp(2.6rem, 4.5vw, 4rem);
+      color: #fff; font-weight: 400; line-height: 1.15;
+      margin-bottom: 1.6rem;
+      opacity: 0; animation: slideRight .9s .35s forwards;
+    }
+    .hero-left h1 em { color: var(--rose-lt); font-style: italic; }
+    .hero-left p {
+      color: rgba(255,255,255,.55); font-size: .92rem; line-height: 1.85;
+      max-width: 440px; margin-bottom: 2.5rem;
+      opacity: 0; animation: slideRight 1s .5s forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: slideRight 1s .65s forwards;
+    }
+    .btn-primary-rose {
+      background: var(--rose); color: #fff;
+      border: none; padding: .85rem 2rem;
+      font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase;
+      font-family: 'DM Sans', sans-serif; font-weight: 500;
+      border-radius: 100px; cursor: pointer;
+      transition: background .3s, transform .2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary-rose:hover { background: #9d5c5a; color: #fff; transform: translateY(-2px); }
+    .btn-ghost {
+      background: transparent; color: rgba(255,255,255,.7);
+      border: 1px solid rgba(255,255,255,.25);
+      padding: .85rem 2rem;
+      font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase;
+      font-family: 'DM Sans', sans-serif; font-weight: 400;
+      border-radius: 100px; cursor: pointer;
+      transition: border-color .3s, color .3s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--rose-lt); color: var(--rose-lt); }
+
+    /* hero badges */
+    .hero-badges {
+      display: flex; gap: 1.5rem; margin-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 2rem;
+      opacity: 0; animation: slideRight 1s .8s forwards;
+    }
+    .badge-item { }
+    .badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: var(--rose-lt);
+      line-height: 1;
+    }
+    .badge-label { font-size: .68rem; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.35); }
+
+    .hero-right {
+      position: relative; overflow: hidden;
+    }
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: zoomIn 1.4s .1s both;
+    }
+    .hero-right-tag {
+      position: absolute; bottom: 2rem; left: 2rem;
+      background: rgba(44,48,66,.8);
+      backdrop-filter: blur(10px);
+      color: #fff; padding: .7rem 1.2rem;
+      font-size: .72rem; letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-left: 3px solid var(--rose);
+    }
+
+    /* ═══════════════════════════════
+       EXCLUSIVE STRIP
+    ═══════════════════════════════ */
+    .exclusive-strip {
+      background: var(--rose);
+      padding: 1.4rem 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; align-items: center; gap: 3rem;
+      white-space: nowrap;
+      animation: marquee 20s linear infinite;
+    }
+    .marquee-item {
+      display: flex; align-items: center; gap: 1rem;
+      font-size: .75rem; letter-spacing: 2.5px; text-transform: uppercase;
+      color: rgba(255,255,255,.9);
+      flex-shrink: 0;
+    }
+    .marquee-dot { width: 5px; height: 5px; background: rgba(255,255,255,.5); border-radius: 50%; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ═══════════════════════════════
+       ABOUT — alternating split
+    ═══════════════════════════════ */
+    .about-wrap { background: var(--ivory); }
+    .feature-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 580px;
+    }
+    .feature-split.reverse { direction: rtl; }
+    .feature-split.reverse > * { direction: ltr; }
+    .feature-img {
+      position: relative; overflow: hidden;
+    }
+    .feature-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .8s ease;
+    }
+    .feature-img:hover img { transform: scale(1.04); }
+    .feature-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(44,48,66,.25), transparent);
+    }
+    .feature-split.reverse .feature-img-overlay {
+      background: linear-gradient(to left, rgba(44,48,66,.25), transparent);
+    }
+    .feature-text {
+      padding: 80px 70px;
+      display: flex; flex-direction: column; justify-content: center;
+      background: var(--ivory);
+    }
+    .feature-split.reverse .feature-text { background: var(--blush); }
+    .label-pill {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--blush);
+      border: 1px solid var(--rose-lt);
+      color: var(--rose);
+      font-size: .65rem; letter-spacing: 2.5px; text-transform: uppercase;
+      padding: .3rem .9rem;
+      border-radius: 100px;
+      margin-bottom: 1.4rem;
+      width: fit-content;
+    }
+    .feature-split.reverse .label-pill { background: #fff; }
+    .feature-text h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 400; line-height: 1.2; margin-bottom: 1.2rem;
+      color: var(--slate);
+    }
+    .feature-text h2 em { color: var(--rose); font-style: italic; }
+    .feature-text p { font-size: .9rem; color: var(--taupe); line-height: 1.85; margin-bottom: 1rem; }
+    .text-link {
+      display: inline-flex; align-items: center; gap: .5rem;
+      color: var(--rose); font-size: .8rem; letter-spacing: 1px;
+      text-transform: uppercase; text-decoration: none; font-weight: 500;
+      margin-top: .5rem;
+      transition: gap .3s;
+    }
+    .text-link:hover { gap: .9rem; color: var(--rose); }
+    .text-link::after { content: '→'; }
+
+    /* ═══════════════════════════════
+       PHILOSOPHY — 4-pillar values grid
+    ═══════════════════════════════ */
+    .philosophy-section {
+      background: var(--ivory);
+      padding: 100px 0 80px;
+    }
+    .philosophy-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .philosophy-header {
+      text-align: center;
+      max-width: 640px; margin: 0 auto 3.5rem;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--mist);
+    }
+    .pillar-card {
+      padding: 2.8rem 2rem;
+      border-right: 1px solid var(--mist);
+      position: relative;
+      transition: background .3s;
+      overflow: hidden;
+    }
+    .pillar-card:last-child { border-right: none; }
+    .pillar-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--rose);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s ease;
+    }
+    .pillar-card:hover { background: var(--blush); }
+    .pillar-card:hover::after { transform: scaleX(1); }
+    .pillar-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem; color: rgba(181,112,110,.1);
+      line-height: 1; position: absolute; top: 1.2rem; right: 1.4rem;
+      font-weight: 700;
+    }
+    .pillar-icon-wrap {
+      margin-bottom: 1.4rem;
+    }
+    .pillar-card h4 {
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--slate); margin-bottom: .7rem;
+    }
+    .pillar-card p {
+      font-size: .82rem; color: var(--taupe);
+      line-height: 1.75; margin: 0;
+    }
+    .philosophy-cta {
+      text-align: center; margin-top: 3rem;
+    }
+
+    /* ═══════════════════════════════
+       EXPERIENCE — journey timeline
+    ═══════════════════════════════ */
+    .experience-section {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      background: var(--blush);
+      min-height: 620px;
+    }
+    .experience-left {
+      position: relative; overflow: hidden;
+    }
+    .experience-img-stack {
+      position: relative; width: 100%; height: 100%; min-height: 500px;
+    }
+    .exp-img-main {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .exp-img-accent {
+      position: absolute;
+      width: 52%; aspect-ratio: 4/3;
+      object-fit: cover;
+      bottom: 2.5rem; right: -1.5rem;
+      border: 5px solid var(--blush);
+      box-shadow: 0 16px 40px rgba(0,0,0,.12);
+    }
+    .exp-img-tag {
+      position: absolute; top: 2rem; left: 2rem;
+      background: var(--rose);
+      color: #fff;
+      font-size: .65rem; letter-spacing: 2.5px; text-transform: uppercase;
+      padding: .4rem 1rem;
+    }
+    .experience-right {
+      padding: 80px 70px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .journey-steps { display: flex; flex-direction: column; }
+    .journey-step {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 1.2rem;
+      position: relative;
+    }
+    .step-line-wrap {
+      display: flex; flex-direction: column; align-items: center;
+      padding-top: .25rem;
+    }
+    .step-dot {
+      width: 12px; height: 12px;
+      border: 2px solid var(--rose);
+      border-radius: 50%;
+      background: #fff;
+      flex-shrink: 0;
+      transition: background .3s;
+    }
+    .journey-step:hover .step-dot { background: var(--rose); }
+    .step-line {
+      width: 1px; flex: 1;
+      background: linear-gradient(to bottom, var(--rose-lt), transparent);
+      margin-top: .4rem;
+      min-height: 40px;
+    }
+    .step-body { padding-bottom: 2rem; }
+    .step-tag {
+      font-size: .62rem; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--rose); margin-bottom: .35rem; font-weight: 500;
+    }
+    .step-body h5 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 400;
+      color: var(--slate); margin-bottom: .5rem;
+    }
+    .step-body p {
+      font-size: .83rem; color: var(--taupe);
+      line-height: 1.7; margin: 0;
+    }
+
+    /* ═══════════════════════════════
+       CEREMONY LOCATIONS — horizontal scroll cards
+    ═══════════════════════════════ */
+    .ceremony-section {
+      background: var(--slate);
+      padding: 90px 0;
+      overflow: hidden;
+    }
+    .ceremony-section .section-intro { padding: 0 max(2rem, calc((100vw - 1200px)/2)); margin-bottom: 2.5rem; }
+    .ceremony-label { font-size: .68rem; letter-spacing: 3.5px; text-transform: uppercase; color: var(--rose-lt); display: block; margin-bottom: .7rem; }
+    .ceremony-section h2 { font-size: clamp(2rem, 3.5vw, 3rem); color: #fff; font-weight: 400; }
+    .ceremony-section h2 em { color: var(--rose-lt); font-style: italic; }
+
+    .ceremony-scroll {
+      display: flex; gap: 1.5rem;
+      padding: 0 max(2rem, calc((100vw - 1200px)/2));
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+    }
+    .ceremony-scroll::-webkit-scrollbar { display: none; }
+    .ceremony-card {
+      flex-shrink: 0;
+      width: 320px;
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      scroll-snap-align: start;
+      cursor: pointer;
+    }
+    .ceremony-card img {
+      width: 100%; height: 420px;
+      object-fit: cover; display: block;
+      transition: transform .6s ease;
+    }
+    .ceremony-card:hover img { transform: scale(1.06); }
+    .ceremony-card-body {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(44,48,66,.85) 0%, rgba(44,48,66,.1) 55%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 1.8rem;
+    }
+    .ceremony-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem; color: rgba(255,255,255,.1);
+      line-height: 1; margin-bottom: .3rem;
+    }
+    .ceremony-card h3 {
+      font-size: 1.3rem; font-weight: 400;
+      color: #fff; margin-bottom: .4rem;
+    }
+    .ceremony-card p { font-size: .78rem; color: rgba(255,255,255,.6); line-height: 1.6; margin-bottom: 1rem; }
+    .ceremony-tag {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,.3);
+      color: rgba(255,255,255,.8);
+      font-size: .65rem; letter-spacing: 2px; text-transform: uppercase;
+      padding: .3rem .8rem;
+      transition: background .3s, border-color .3s;
+    }
+    .ceremony-card:hover .ceremony-tag { background: var(--rose); border-color: var(--rose); }
+
+    /* scroll hint */
+    .scroll-hint {
+      display: flex; align-items: center; gap: .6rem;
+      padding: 1.5rem max(2rem, calc((100vw - 1200px)/2)) 0;
+      font-size: .72rem; letter-spacing: 1.5px; text-transform: uppercase;
+      color: rgba(255,255,255,.3);
+    }
+    .scroll-hint::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.08); }
+
+    /* ═══════════════════════════════
+       MASONRY GALLERY
+    ═══════════════════════════════ */
+    .gallery-section { padding: 90px 0; background: var(--blush); }
+    .gallery-intro { text-align: center; margin-bottom: 3rem; }
+    .section-eyebrow { font-size: .68rem; letter-spacing: 3.5px; text-transform: uppercase; color: var(--rose); display: block; margin-bottom: .6rem; }
+    .section-heading { font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; color: var(--slate); }
+    .section-heading em { color: var(--rose); font-style: italic; }
+    .section-sub { font-size: .88rem; color: var(--taupe); margin-top: .8rem; }
+
+    .masonry-grid {
+      columns: 3;
+      column-gap: 12px;
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+    .masonry-item img {
+      width: 100%; display: block;
+      transition: transform .6s ease;
+    }
+    .masonry-item:hover img { transform: scale(1.04); }
+    .masonry-hover {
+      position: absolute; inset: 0;
+      background: rgba(181,112,110,.55);
+      opacity: 0;
+      transition: opacity .4s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .masonry-item:hover .masonry-hover { opacity: 1; }
+    .masonry-hover span {
+      color: #fff; font-size: 1.4rem;
+    }
+
+    /* ═══════════════════════════════
+       PACKAGES — horizontal cards
+    ═══════════════════════════════ */
+    .packages-section { padding: 90px 0; background: var(--ivory); }
+    .pkg-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--mist);
+    }
+    .pkg-col {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid var(--mist);
+      position: relative;
+      transition: background .3s;
+    }
+    .pkg-col:last-child { border-right: none; }
+    .pkg-col:hover { background: var(--blush); }
+    .pkg-col.featured-pkg { background: var(--slate); }
+    .pkg-col.featured-pkg:hover { background: var(--slate-md); }
+    .pkg-highlight-tag {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      background: var(--rose); color: #fff;
+      font-size: .6rem; letter-spacing: 2px; text-transform: uppercase;
+      padding: .2rem 1rem;
+    }
+    .pkg-icon { font-size: 2rem; margin-bottom: 1.2rem; display: block; }
+    .pkg-name { font-size: 1.2rem; font-weight: 400; color: var(--slate); margin-bottom: .4rem; }
+    .pkg-col.featured-pkg .pkg-name { color: #fff; }
+    .pkg-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem; font-weight: 400;
+      color: var(--rose); line-height: 1; margin-bottom: .3rem;
+    }
+    .pkg-price-note { font-size: .75rem; color: var(--taupe); margin-bottom: 1.5rem; }
+    .pkg-col.featured-pkg .pkg-price-note { color: rgba(255,255,255,.4); }
+    .pkg-divider { border: none; border-top: 1px solid var(--mist); margin-bottom: 1.5rem; }
+    .pkg-col.featured-pkg .pkg-divider { border-color: rgba(255,255,255,.1); }
+    .pkg-features { list-style: none; padding: 0; margin-bottom: 2rem; }
+    .pkg-features li {
+      font-size: .84rem; padding: .55rem 0;
+      border-bottom: 1px solid rgba(0,0,0,.05);
+      color: var(--slate-md);
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .pkg-col.featured-pkg .pkg-features li { color: rgba(255,255,255,.6); border-color: rgba(255,255,255,.07); }
+    .pkg-features li::before {
+      content: ''; width: 6px; height: 6px;
+      background: var(--rose-lt); border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .btn-pkg {
+      display: block; text-align: center;
+      background: var(--rose); color: #fff;
+      padding: .85rem; font-size: .78rem;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      text-decoration: none; border-radius: 100px;
+      transition: background .3s, transform .2s;
+    }
+    .btn-pkg:hover { background: #9d5c5a; color: #fff; transform: translateY(-2px); }
+    .btn-pkg.outline {
+      background: transparent;
+      border: 1px solid var(--rose);
+      color: var(--rose);
+    }
+    .btn-pkg.outline:hover { background: var(--rose); color: #fff; }
+    .btn-pkg.white-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.3);
+      color: rgba(255,255,255,.7);
+    }
+    .btn-pkg.white-outline:hover { background: var(--rose); border-color: var(--rose); color: #fff; }
+
+    /* ═══════════════════════════════
+       TESTIMONIALS — magazine pull-quote
+    ═══════════════════════════════ */
+    .testi-section { padding: 90px 0; background: var(--blush); }
+    .testi-featured {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 0;
+      border: 1px solid var(--mist);
+      margin-bottom: 3rem;
+      overflow: hidden;
+    }
+    .testi-featured-img {
+      position: relative;
+    }
+    .testi-featured-img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .testi-featured-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(181,112,110,.4), rgba(44,48,66,.4));
+    }
+    .testi-featured-content {
+      background: #fff;
+      padding: 4rem 3.5rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .testi-rating { color: var(--rose); font-size: .8rem; letter-spacing: 3px; margin-bottom: 1.5rem; }
+    .testi-big-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem; color: var(--rose-lt);
+      line-height: .7; margin-bottom: 1rem;
+    }
+    .testi-text-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-style: italic;
+      color: var(--slate-md); line-height: 1.7; margin-bottom: 2rem;
+    }
+    .testi-author { display: flex; align-items: center; gap: 1rem; }
+    .testi-avatar {
+      width: 48px; height: 48px;
+      background: var(--rose); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-family: 'Playfair Display', serif; font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .testi-author-name { font-weight: 500; font-size: .9rem; color: var(--slate); }
+    .testi-author-sub { font-size: .75rem; color: var(--taupe); letter-spacing: .5px; }
+
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .testi-mini {
+      background: #fff;
+      padding: 2rem;
+      border-left: 3px solid var(--rose-lt);
+      transition: border-color .3s, transform .3s;
+    }
+    .testi-mini:hover { border-color: var(--rose); transform: translateY(-3px); }
+    .testi-mini-stars { color: var(--rose); font-size: .7rem; letter-spacing: 3px; margin-bottom: .8rem; }
+    .testi-mini p { font-size: .84rem; color: var(--taupe); line-height: 1.7; margin-bottom: 1rem; font-style: italic; }
+    .testi-mini-name { font-weight: 500; font-size: .82rem; color: var(--slate); }
+
+    /* ═══════════════════════════════
+       FAQ — two-column
+    ═══════════════════════════════ */
+    .faq-section { padding: 90px 0; background: var(--ivory); }
+    .faq-header { margin-bottom: 3.5rem; }
+    .faq-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--mist); }
+    .faq-item {
+      background: var(--ivory);
+      padding: 2rem 2.5rem;
+      cursor: pointer;
+    }
+    .faq-item:hover { background: var(--blush); }
+    .faq-q {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 400;
+      color: var(--slate); margin-bottom: .7rem;
+      display: flex; justify-content: space-between; align-items: start; gap: 1rem;
+    }
+    .faq-toggle {
+      font-size: 1.3rem; color: var(--rose-lt);
+      flex-shrink: 0; line-height: 1; margin-top: .1rem;
+      transition: transform .3s;
+      user-select: none;
+    }
+    .faq-a {
+      font-size: .84rem; color: var(--taupe); line-height: 1.75;
+      max-height: 0; overflow: hidden;
+      transition: max-height .35s ease, padding .3s;
+    }
+    .faq-item.open .faq-a { max-height: 200px; }
+    .faq-item.open .faq-toggle { transform: rotate(45deg); color: var(--rose); }
+
+    /* ═══════════════════════════════
+       CONTACT — full width split
+    ═══════════════════════════════ */
+    .contact-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .contact-img {
+      position: relative; overflow: hidden; min-height: 600px;
+    }
+    .contact-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .contact-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(44,48,66,.7));
+      display: flex; align-items: flex-end; padding: 2.5rem;
+    }
+    .contact-img-caption {
+      color: rgba(255,255,255,.7);
+      font-size: .75rem; letter-spacing: 2px; text-transform: uppercase;
+      border-top: 1px solid rgba(255,255,255,.2); padding-top: 1rem; width: 100%;
+    }
+    .contact-form-wrap {
+      background: var(--slate);
+      padding: 70px 60px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .contact-form-wrap .section-eyebrow { color: var(--rose-lt); }
+    .contact-form-wrap h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); color: #fff; margin-bottom: .6rem; font-weight: 400; }
+    .contact-form-wrap h2 em { color: var(--rose-lt); font-style: italic; }
+    .contact-form-wrap p { color: rgba(255,255,255,.45); font-size: .85rem; margin-bottom: 2.5rem; line-height: 1.7; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-field { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    .form-field label { font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.4); }
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      color: #fff;
+      padding: .85rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .88rem;
+      outline: none;
+      border-radius: 0;
+      transition: border-color .3s;
+      -webkit-appearance: none;
+    }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: rgba(255,255,255,.25); }
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus { border-color: var(--rose-lt); }
+    .form-field select option { background: var(--slate); color: #fff; }
+    .form-field textarea { resize: none; }
+    .btn-submit {
+      background: var(--rose); color: #fff;
+      border: none; width: 100%; padding: 1rem;
+      font-size: .8rem; letter-spacing: 2px; text-transform: uppercase;
+      font-family: 'DM Sans', sans-serif; font-weight: 500;
+      cursor: pointer; border-radius: 100px;
+      transition: background .3s, transform .2s;
+      margin-top: .5rem;
+    }
+    .btn-submit:hover { background: #9d5c5a; transform: translateY(-2px); }
+    .contact-info { display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+    .contact-info-item { font-size: .78rem; color: rgba(255,255,255,.35); }
+    .contact-info-item strong { display: block; color: var(--rose-lt); font-size: .7rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: .2rem; font-weight: 400; }
+    .contact-info-item a { color: rgba(255,255,255,.35); text-decoration: none; }
+    .contact-info-item a:hover { color: var(--rose-lt); }
+
+    /* ═══════════════════════════════
+       FOOTER
+    ═══════════════════════════════ */
+    footer { background: #1d2030; padding: 60px 0 30px; }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 3rem; margin-bottom: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 1.6rem; color: #fff;
+    }
+    .footer-logo span { color: var(--rose-lt); }
+    .footer-tagline { font-size: .75rem; color: rgba(255,255,255,.25); margin-top: .4rem; letter-spacing: 1px; }
+    .footer-desc { font-size: .82rem; color: rgba(255,255,255,.3); line-height: 1.75; margin-top: 1.2rem; }
+    .footer-col h5 { font-size: .68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--rose-lt); margin-bottom: 1.2rem; font-weight: 400; font-family: 'DM Sans', sans-serif; }
+    .footer-col ul { list-style: none; padding: 0; }
+    .footer-col li { margin-bottom: .5rem; }
+    .footer-col a { color: rgba(255,255,255,.35); text-decoration: none; font-size: .82rem; transition: color .3s; }
+    .footer-col a:hover { color: var(--rose-lt); }
+    .footer-contact-item { display: flex; gap: .6rem; margin-bottom: .8rem; }
+    .footer-contact-icon { color: var(--rose-lt); font-size: .9rem; flex-shrink: 0; margin-top: .1rem; }
+    .footer-contact-text { font-size: .82rem; color: rgba(255,255,255,.35); }
+    .footer-contact-text a { color: rgba(255,255,255,.35); text-decoration: none; }
+    .footer-contact-text a:hover { color: var(--rose-lt); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-copy { font-size: .72rem; color: rgba(255,255,255,.18); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: .72rem; color: rgba(255,255,255,.18); text-decoration: none; }
+    .footer-links a:hover { color: var(--rose-lt); }
+
+    /* ═══════════════════════════════
+       ANIMATIONS
+    ═══════════════════════════════ */
+    @keyframes slideRight { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes zoomIn { from { transform: scale(1.08); } to { transform: scale(1); } }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ═══════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════ */
+    @media (max-width: 992px) {
+      .hero-split, .feature-split, .contact-section, .testi-featured, .experience-section { grid-template-columns: 1fr; }
+      .hero-left { padding: 60px 40px; min-height: 70vh; }
+      .hero-left::before { display: none; }
+      .hero-right { min-height: 50vh; }
+      .feature-text { padding: 50px 40px; }
+      .feature-split.reverse { direction: ltr; }
+      .pillars-grid { grid-template-columns: 1fr 1fr; }
+      .pillar-card { border-bottom: 1px solid var(--mist); }
+      .experience-img-stack { min-height: 380px; }
+      .exp-img-accent { display: none; }
+      .experience-right { padding: 50px 40px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .pkg-row { grid-template-columns: 1fr; }
+      .pkg-col { border-right: none; border-bottom: 1px solid var(--mist); }
+      .faq-2col { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+      .masonry-grid { columns: 2; }
+      .contact-img { min-height: 350px; }
+      .contact-form-wrap { padding: 50px 40px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 576px) {
+      .masonry-grid { columns: 1; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .hero-badges { gap: 1rem; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .experience-right { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>One Wedding at a Time · Eltham, Melbourne · <a href="tel:1300729436">1300 729 436</a> · <a href="mailto:info@mwv.au">info@mwv.au</a></span>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="#">
+      <img src="mwv-logo.webp" alt="MWV Logo" style="height: 50px; width: auto;">
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle nav">
+      <span style="color:var(--rose); font-size:1.3rem;">☰</span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#ceremony">Ceremony Spaces</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#packages">Packages</a></li>
+        <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        <li class="nav-item ms-2">
+          <a class="nav-link btn-nav" href="#contact">Book a Tour</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SPLIT -->
+<section class="hero-split">
+  <div class="hero-left">
+    <span class="hero-eyebrow">Eltham, Melbourne · Est. Garden Weddings</span>
+    <h1>A Secluded <em>Escape</em> For Your Love Story to Unfold</h1>
+    <p>At Ballara, we believe in celebrating the moments that make life truly special. We host only one wedding at a time — giving you exclusive, intimate access to one of Melbourne's most breathtaking garden estates.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary-rose">Book a Tour</a>
+      <a href="#ceremony" class="btn-ghost">Explore Spaces</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge-item">
+        <div class="badge-num">160</div>
+        <div class="badge-label">Seated Guests</div>
+      </div>
+      <div class="badge-item">
+        <div class="badge-num">4</div>
+        <div class="badge-label">Ceremony Spaces</div>
+      </div>
+      <div class="badge-item">
+        <div class="badge-num">1</div>
+        <div class="badge-label">Wedding Per Day</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenue3.jpg" alt="Ballara Receptions"/>
+    <div class="hero-right-tag">Premium Garden Venue · Eltham</div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="exclusive-strip">
+  <div class="marquee-track">
+    <!-- doubled for seamless loop -->
+    <div class="marquee-item"><span class="marquee-dot"></span> Exclusive One-Wedding Policy</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Lush Private Gardens</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Lakeside Ceremony</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Private Chapel</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Gazebo &amp; Courtyard</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Dedicated Wedding Team</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Exceptional Cuisine</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Exclusive One-Wedding Policy</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Lush Private Gardens</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Lakeside Ceremony</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Private Chapel</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Gazebo &amp; Courtyard</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Dedicated Wedding Team</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Exceptional Cuisine</div>
+  </div>
+</div>
+
+<!-- OUR PHILOSOPHY — 4-pillar values grid -->
+<section class="philosophy-section" id="about">
+  <div class="philosophy-inner">
+    <div class="philosophy-header reveal">
+      <span class="section-eyebrow" style="color:var(--rose);">Our Philosophy</span>
+      <h2 class="section-heading">Four Beliefs That Shape <em>Every Wedding</em> We Host</h2>
+      <p class="section-sub">At the heart of Ballara is a simple conviction — your wedding day should feel entirely, unmistakably yours.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card reveal">
+        <div class="pillar-number">01</div>
+        <div class="pillar-icon-wrap">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="17" stroke="var(--rose)" stroke-width="1.2"/><path d="M18 10c0 0-7 5-7 10a7 7 0 0014 0c0-5-7-10-7-10z" fill="var(--rose-lt)" opacity=".4"/><path d="M18 14v8M14 18h8" stroke="var(--rose)" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <h4>Radical Exclusivity</h4>
+        <p>We host only one wedding at a time. The entire estate — gardens, chapel, lake, ballroom — belongs solely to you and your guests for the whole day.</p>
+      </div>
+      <div class="pillar-card reveal">
+        <div class="pillar-number">02</div>
+        <div class="pillar-icon-wrap">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="17" stroke="var(--rose)" stroke-width="1.2"/><path d="M12 22c2-4 10-4 12 0" stroke="var(--rose)" stroke-width="1.4" stroke-linecap="round"/><circle cx="18" cy="14" r="3" stroke="var(--rose)" stroke-width="1.2"/></svg>
+        </div>
+        <h4>Genuine Hospitality</h4>
+        <p>We treat every couple as family. Our coordinators are not just planners — they are passionate advocates for your happiness from first enquiry to final farewell.</p>
+      </div>
+      <div class="pillar-card reveal">
+        <div class="pillar-number">03</div>
+        <div class="pillar-icon-wrap">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="17" stroke="var(--rose)" stroke-width="1.2"/><path d="M10 22l4-4 4 4 8-8" stroke="var(--rose)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h4>Meticulous Detail</h4>
+        <p>From floral placement to the timing of the first course, every element is orchestrated with intention. Nothing is left to chance; everything is left to love.</p>
+      </div>
+      <div class="pillar-card reveal">
+        <div class="pillar-number">04</div>
+        <div class="pillar-icon-wrap">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="17" stroke="var(--rose)" stroke-width="1.2"/><path d="M18 11l2.09 4.26L25 16.18l-3.5 3.41.83 4.82L18 22.27l-4.33 2.14.83-4.82L11 16.18l4.91-.92L18 11z" stroke="var(--rose)" stroke-width="1.2" stroke-linejoin="round" fill="var(--rose-lt)" fill-opacity=".3"/></svg>
+        </div>
+        <h4>Timeless Beauty</h4>
+        <p>Ballara's gardens, lake, and heritage architecture aren't backdrops — they are living participants in your story, lending natural grandeur to every moment.</p>
+      </div>
+    </div>
+    <div class="philosophy-cta reveal">
+      <a href="https://ballaraweddingvenue.com.au/" target="_blank" class="btn-primary-rose">Visit Ballara Website</a>
+    </div>
+  </div>
+</section>
+
+<!-- THE EXPERIENCE — numbered journey timeline -->
+<section class="experience-section">
+  <div class="experience-left reveal">
+    <div class="experience-img-stack">
+      <img class="exp-img-main" src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/Meet-Your-Team-Trio-Block.jpg" alt="Ballara Team"/>
+      <img class="exp-img-accent" src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/Ceremony-Locations-Trio-Block.jpg" alt="Ceremony"/>
+      <div class="exp-img-tag">Your Journey Starts Here</div>
+    </div>
+  </div>
+  <div class="experience-right">
+    <span class="section-eyebrow" style="color:var(--rose);">The Experience</span>
+    <h2 class="section-heading" style="font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:.5rem;">Your Wedding Journey <em>at Ballara</em></h2>
+    <p style="color:var(--taupe);font-size:.87rem;line-height:1.75;margin-bottom:2.5rem;">From your very first call to the final dance, here's how we make your day absolutely flawless.</p>
+    <div class="journey-steps">
+      <div class="journey-step reveal">
+        <div class="step-line-wrap"><div class="step-dot"></div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-tag">Step 01</div>
+          <h5>Private Tour &amp; First Meeting</h5>
+          <p>Walk the gardens, explore the ceremony spaces, and meet your coordinator face-to-face. We answer every question and let the estate speak for itself.</p>
+        </div>
+      </div>
+      <div class="journey-step reveal">
+        <div class="step-line-wrap"><div class="step-dot"></div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-tag">Step 02</div>
+          <h5>Personalise Every Detail</h5>
+          <p>From florals and menus to ceremony layout and lighting — your coordinator crafts a bespoke plan around your vision, tastes, and guest list.</p>
+        </div>
+      </div>
+      <div class="journey-step reveal">
+        <div class="step-line-wrap"><div class="step-dot"></div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-tag">Step 03</div>
+          <h5>The Big Day — Stress Free</h5>
+          <p>Arrive to a fully dressed venue. Our team runs every timeline, cue, and service so you and your family can be fully present and joyful.</p>
+        </div>
+      </div>
+      <div class="journey-step reveal">
+        <div class="step-line-wrap"><div class="step-dot"></div></div>
+        <div class="step-body">
+          <div class="step-tag">Step 04</div>
+          <h5>Memories That Last Forever</h5>
+          <p>As the last guests depart, you'll look back on a day that exceeded every expectation — crafted with care, delivered with heart.</p>
+        </div>
+      </div>
+    </div>
+    <a href="#contact" class="text-link reveal" style="margin-top:1rem;display:inline-flex;">Start Your Journey</a>
+  </div>
+</section>
+
+<!-- CEREMONY LOCATIONS — horizontal scroll -->
+<section class="ceremony-section" id="ceremony">
+  <div class="ceremony-section-inner">
+    <div class="ceremony-section ceremony-section-pad" style="background:transparent;padding:0;overflow:visible;">
+      <div class="ceremony-section" style="background:transparent;padding:0 0 0 0;overflow:visible;">
+        <div style="padding: 0 max(2rem, calc((100vw - 1200px)/2)); margin-bottom:2.5rem;">
+          <span class="ceremony-label reveal">Where Your Vows Are Spoken</span>
+          <h2 class="reveal" style="font-size:clamp(2rem,3.5vw,3rem);color:#fff;font-weight:400;">Four Breathtaking <em style="color:var(--rose-lt);font-style:italic;">Ceremony Spaces</em></h2>
+        </div>
+        <div class="ceremony-scroll">
+          <div class="ceremony-card">
+            <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/Gazebo-Slider-1.jpg" alt="The Gazebo"/>
+            <div class="ceremony-card-body">
+              <div class="ceremony-num">01</div>
+              <h3>The Gazebo</h3>
+              <p>An open-air romantic structure surrounded by manicured gardens and natural light.</p>
+              <span class="ceremony-tag">Outdoor Ceremony</span>
+            </div>
+          </div>
+          <div class="ceremony-card">
+            <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/Chapel-Slider.jpg" alt="The Chapel"/>
+            <div class="ceremony-card-body">
+              <div class="ceremony-num">02</div>
+              <h3>The Chapel</h3>
+              <p>A private, intimate chapel with heritage charm — perfect for any season or style.</p>
+              <span class="ceremony-tag">Indoor Ceremony</span>
+            </div>
+          </div>
+          <div class="ceremony-card">
+            <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/Jetty-Slider.jpg" alt="The Jetty"/>
+            <div class="ceremony-card-body">
+              <div class="ceremony-num">03</div>
+              <h3>The Jetty</h3>
+              <p>Exchange vows over serene lake waters, framed by weeping willows and soft reflections.</p>
+              <span class="ceremony-tag">Lakeside Ceremony</span>
+            </div>
+          </div>
+          <div class="ceremony-card">
+            <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/Courtyard-Slider-Ceremony-1.jpg" alt="The Courtyard"/>
+            <div class="ceremony-card-body">
+              <div class="ceremony-num">04</div>
+              <h3>The Courtyard</h3>
+              <p>A stone-paved courtyard with heritage walls and climbing roses for a storybook setting.</p>
+              <span class="ceremony-tag">Garden Ceremony</span>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-hint">Scroll to explore all spaces</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY — masonry -->
+<section class="gallery-section" id="gallery">
+  <div class="container-lg">
+    <div class="gallery-intro reveal">
+      <span class="section-eyebrow">Visual Stories</span>
+      <h2 class="section-heading">A Glimpse of <em>Ballara</em></h2>
+      <p class="section-sub">Every corner of Ballara tells a love story</p>
+    </div>
+    <div class="masonry-grid reveal">
+      <div class="masonry-item">
+        <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenue1.jpg" alt="Wedding"/>
+        <div class="masonry-hover"><span>✦</span></div>
+      </div>
+      <div class="masonry-item">
+        <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenueChapel14.jpg" alt="Chapel"/>
+        <div class="masonry-hover"><span>✦</span></div>
+      </div>
+      <div class="masonry-item">
+        <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenueGazebo2.jpg" alt="Gazebo"/>
+        <div class="masonry-hover"><span>✦</span></div>
+      </div>
+      <div class="masonry-item">
+        <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenueChapel3.jpg" alt="Chapel Interior"/>
+        <div class="masonry-hover"><span>✦</span></div>
+      </div>
+      <div class="masonry-item">
+        <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenueLake4.jpg" alt="Lake"/>
+        <div class="masonry-hover"><span>✦</span></div>
+      </div>
+      <div class="masonry-item">
+        <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenueGazebo3.jpg" alt="Garden Gazebo"/>
+        <div class="masonry-hover"><span>✦</span></div>
+      </div>
+      <div class="masonry-item">
+        <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenueBallroom3-3-1-1.jpg" alt="Ballroom"/>
+        <div class="masonry-hover"><span>✦</span></div>
+      </div>
+      <div class="masonry-item">
+        <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenueGardens1-1-1.jpg" alt="Gardens"/>
+        <div class="masonry-hover"><span>✦</span></div>
+      </div>
+      <div class="masonry-item">
+        <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenueBallroom1-1.jpg" alt="Reception"/>
+        <div class="masonry-hover"><span>✦</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES — horizontal tile grid -->
+<section class="packages-section" id="packages">
+  <div class="container-lg">
+    <div class="row align-items-end mb-5 reveal">
+      <div class="col-lg-7">
+        <span class="section-eyebrow">Tailored For You</span>
+        <h2 class="section-heading" style="font-size:clamp(2rem,4vw,3rem);">Packages &amp; <em>Pricing</em></h2>
+      </div>
+      <div class="col-lg-5 text-lg-end">
+        <p style="color:var(--taupe);font-size:.85rem;max-width:360px;margin-left:auto;">All packages are fully customisable. Contact our coordinators for a personalised quote tailored to your vision.</p>
+      </div>
+    </div>
+    <div class="pkg-row reveal">
+      <!-- Package 1 -->
+      <div class="pkg-col">
+        <span class="pkg-icon">💍</span>
+        <div class="pkg-name">Wedding Package</div>
+        <div class="pkg-price">$1,200</div>
+        <div class="pkg-price-note">per person</div>
+        <hr class="pkg-divider"/>
+        <ul class="pkg-features">
+          <li>Budget Development</li>
+          <li>Venue Selection</li>
+          <li>Guest Transport</li>
+          <li>Music Selection</li>
+          <li>Photo Gallery</li>
+        </ul>
+        <a href="https://ballaraweddingvenue.com.au/" target="_blank" class="btn-pkg outline">Get Started</a>
+      </div>
+      <!-- Package 2 (featured) -->
+      <div class="pkg-col featured-pkg">
+        <span class="pkg-highlight-tag">Most Popular</span>
+        <span class="pkg-icon">🌿</span>
+        <div class="pkg-name">Function Package</div>
+        <div class="pkg-price" style="color:var(--rose-lt);">$1,200</div>
+        <div class="pkg-price-note">per person</div>
+        <hr class="pkg-divider"/>
+        <ul class="pkg-features">
+          <li>Budget Development</li>
+          <li>Venue Selection</li>
+          <li>Guest Transport</li>
+          <li>Music Selection</li>
+          <li>Photo Gallery</li>
+        </ul>
+        <a href="https://ballaraweddingvenue.com.au/" target="_blank" class="btn-pkg white-outline">Get Started</a>
+      </div>
+      <!-- Package 3 -->
+      <div class="pkg-col">
+        <span class="pkg-icon">🏛️</span>
+        <div class="pkg-name">Venue Hire Package</div>
+        <div class="pkg-price">$1,200</div>
+        <div class="pkg-price-note">per person</div>
+        <hr class="pkg-divider"/>
+        <ul class="pkg-features">
+          <li>Budget Development</li>
+          <li>Venue Selection</li>
+          <li>Guest Transport</li>
+          <li>Music Selection</li>
+          <li>Photo Gallery</li>
+        </ul>
+        <a href="https://ballaraweddingvenue.com.au/" target="_blank" class="btn-pkg outline">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS — magazine style -->
+<section class="testi-section" id="reviews">
+  <div class="container-lg">
+    <div class="gallery-intro reveal">
+      <span class="section-eyebrow">Love Stories</span>
+      <h2 class="section-heading">What Our <em>Couples</em> Say</h2>
+    </div>
+
+    <!-- Featured testimonial -->
+    <div class="testi-featured reveal">
+      <div class="testi-featured-img">
+        <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenueLake4-1-1.jpg" alt="Ballara Wedding"/>
+        <div class="testi-featured-img-overlay"></div>
+      </div>
+      <div class="testi-featured-content">
+        <div class="testi-rating">★★★★★</div>
+        <div class="testi-big-quote">"</div>
+        <p class="testi-text-main">Ballara Receptions was more than 5 stars. All of the staff are friendly, professional and reply promptly. The gardens are just beautiful — particularly for photographs. The food was a highlight for everyone. We cannot thank the Ballara staff more for going above and beyond to make our day so special.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">C</div>
+          <div>
+            <div class="testi-author-name">Chelsi Tubby</div>
+            <div class="testi-author-sub">Married at Ballara Receptions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini testimonials -->
+    <div class="testi-grid reveal">
+      <div class="testi-mini">
+        <div class="testi-mini-stars">★★★★★</div>
+        <p>"The most beautiful venue and gardens for your picture-perfect wedding. Amazing food and service. You won't be sorry with your decision to start your happily ever after here."</p>
+        <div class="testi-mini-name">— Lesley Tsourdalakis</div>
+      </div>
+      <div class="testi-mini">
+        <div class="testi-mini-stars">★★★★★</div>
+        <p>"Amazing team. Food was amazing, atmosphere magical, and organisation along with attention to detail was absolutely FANTASTIC. Our wedding was that extra bit special."</p>
+        <div class="testi-mini-name">— Amy Cross</div>
+      </div>
+      <div class="testi-mini">
+        <div class="testi-mini-stars">★★★★★</div>
+        <p>"Absolutely loved our wedding at Ballara! The venue is gorgeous including the gardens, bridal suite and reception room. The food is exceptional. Definitely recommend!"</p>
+        <div class="testi-mini-name">— Zehra Yigit</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ — two column grid -->
+<section class="faq-section" id="faq">
+  <div class="container-lg">
+    <div class="faq-header reveal">
+      <span class="section-eyebrow">Common Questions</span>
+      <h2 class="section-heading" style="font-size:clamp(2rem,4vw,3rem);">Frequently Asked <em>Questions</em></h2>
+    </div>
+    <div class="faq-2col reveal">
+      <div class="faq-item open">
+        <div class="faq-q">Is Ballara an exclusive wedding venue?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">Yes! Ballara Receptions hosts only one wedding at a time, ensuring complete privacy and exclusive use of the entire venue for your special day.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Where is Ballara Receptions located?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">Ballara is located in Eltham, Melbourne — a secluded estate near the Yarra Valley, surrounded by gardens, a private lake, and natural beauty.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What ceremony locations are available?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">We offer four stunning ceremony spaces: The Gazebo, The Private Chapel, The Jetty by the lake, and The Courtyard — each with a unique character and atmosphere.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How many guests can Ballara accommodate?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">Ballara offers flexible spaces designed to comfortably host a range of guest numbers, with a maximum seated reception capacity of 160 guests.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can we host both ceremony and reception here?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">Absolutely. Ballara is an all-in-one venue allowing you to host both your ceremony and reception on-site, or just one if you prefer.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is Ballara suitable for all seasons?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">Yes! Ballara offers beautiful indoor spaces including the charming chapel, making it a perfect choice for weddings in all four seasons, rain or shine.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Should we book a tour before deciding?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">A tour is highly recommended so you can explore all ceremony locations, the reception space, and the overall atmosphere with one of our experienced coordinators.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Are wedding packages available?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">Yes, Ballara offers fully customisable wedding packages. Download our latest packages and pricing brochure from the website or contact our team for a personalised quote.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT — split layout -->
+<section class="contact-section" id="contact">
+  <div class="contact-img">
+    <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenueChapel8.jpg" alt="Ballara Chapel"/>
+    <div class="contact-img-overlay">
+      <div class="contact-img-caption">Ballara Receptions · Eltham, Melbourne</div>
+    </div>
+  </div>
+  <div class="contact-form-wrap">
+    <span class="section-eyebrow">Begin Your Journey</span>
+    <h2>Book Your <em>Private Tour</em></h2>
+    <p>Our dedicated wedding coordinators are ready to walk you through every breathtaking corner of Ballara. Fill in the form and we'll be in touch within 24 hours.</p>
+
+    <form>
+      <div class="form-row">
+        <div class="form-field">
+          <label>First Name</label>
+          <input type="text" placeholder="Your first name"/>
+        </div>
+        <div class="form-field">
+          <label>Last Name</label>
+          <input type="text" placeholder="Your last name"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com"/>
+        </div>
+        <div class="form-field">
+          <label>Phone</label>
+          <input type="tel" placeholder="Your phone number"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Wedding Date</label>
+          <input type="text" placeholder="Approximate date"/>
+        </div>
+        <div class="form-field">
+          <label>Guest Count</label>
+          <select>
+            <option value="" disabled selected>Estimated guests</option>
+            <option>Under 30</option>
+            <option>30 – 60</option>
+            <option>60 – 100</option>
+            <option>100 – 160</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Your Message</label>
+        <textarea rows="3" placeholder="Tell us about your dream wedding…"></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Send Enquiry</button>
+    </form>
+
+    <div class="contact-info">
+      <div class="contact-info-item">
+        <strong>Call Us</strong>
+        <a href="tel:1300729436">1300 729 436</a>
+      </div>
+      <div class="contact-info-item">
+        <strong>Email</strong>
+        <a href="mailto:info@mwv.au">info@mwv.au</a>
+      </div>
+      <div class="contact-info-item">
+        <strong>Location</strong>
+        Eltham, Melbourne VIC
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container-lg">
+    <div class="footer-top">
+      <div>
+        <img src="mwv-logo.webp" alt="MWV Logo" style="height: 50px; width: auto; margin-bottom: 0.8rem;">
+        <div class="footer-tagline">Garden Wedding Venue · Eltham Melbourne</div>
+        <p class="footer-desc">A secluded estate surrounded by manicured gardens, private lake, and timeless romance — crafted exclusively for one wedding at a time.</p>
+      </div>
+      <div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#about">About Ballara</a></li>
+            <li><a href="#ceremony">Ceremony Spaces</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col">
+          <h5>Ceremony Spaces</h5>
+          <ul>
+            <li><a href="#">The Gazebo</a></li>
+            <li><a href="#">The Chapel</a></li>
+            <li><a href="#">The Jetty</a></li>
+            <li><a href="#">The Courtyard</a></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col">
+          <h5>Contact Us</h5>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">📞</span>
+            <div class="footer-contact-text"><a href="tel:1300729436">1300 729 436</a></div>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">✉️</span>
+            <div class="footer-contact-text"><a href="mailto:info@mwv.au">info@mwv.au</a></div>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">📍</span>
+            <div class="footer-contact-text">Eltham, Melbourne VIC</div>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">🌐</span>
+            <div class="footer-contact-text"><a href="https://ballaraweddingvenue.com.au/" target="_blank">ballaraweddingvenue.com.au</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Ballara Receptions &amp; Melbourne Wedding Venues — All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="https://melbourneweddingvenues.com.au/" target="_blank">MWV Group</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  // FAQ toggle
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => o.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>

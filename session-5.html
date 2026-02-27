@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seasons 5 Resort — Garden & Ballroom Weddings in Melbourne</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --sage:    #5c7a5f;
+      --sage-lt: #8aaa8d;
+      --gold:    #c9a96e;
+      --gold-lt: #e8d5b0;
+      --cream:   #faf6f0;
+      --charcoal:#2b2b2b;
+      --dark:    #1a1a1a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: rgba(26,26,26,.92);
+      backdrop-filter: blur(12px);
+      padding: 1.1rem 0;
+      position: fixed; top: 0; width: 100%; z-index: 999;
+      border-bottom: 1px solid rgba(201,169,110,.2);
+    }
+    .navbar-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--gold) !important;
+      letter-spacing: 2px;
+      font-style: italic;
+    }
+    .navbar .nav-link {
+      color: rgba(255,255,255,.75) !important;
+      font-size: .78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin: 0 .6rem;
+      transition: color .3s;
+    }
+    .navbar .nav-link:hover { color: var(--gold) !important; }
+    .nav-cta {
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+      padding: .4rem 1.2rem !important;
+      border-radius: 0 !important;
+      transition: background .3s, color .3s !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; color: #1a1a1a !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(170deg, rgba(26,26,26,.55) 0%, rgba(92,122,95,.35) 100%),
+                  url('https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenueGazebo1-scaled.jpg') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 20px 80px;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: .7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: .35rem 1.4rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp .8s .2s forwards;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: fadeUp .9s .4s forwards;
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      color: rgba(255,255,255,.8);
+      font-size: 1rem;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 1s .6s forwards;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 1s .8s forwards;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #1a1a1a;
+      border: none;
+      padding: .85rem 2.2rem;
+      font-size: .8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      border-radius: 0;
+      transition: background .3s, transform .2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-gold:hover { background: #b8924f; color: #fff; transform: translateY(-2px); }
+    .btn-outline-gold {
+      border: 1px solid rgba(255,255,255,.7);
+      color: #fff;
+      padding: .85rem 2.2rem;
+      font-size: .8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      border-radius: 0;
+      background: transparent;
+      transition: border-color .3s, color .3s, transform .2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-outline-gold:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* scroll indicator */
+    .scroll-down {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      opacity: 0; animation: fadeUp .8s 1.2s forwards;
+    }
+    .scroll-down span {
+      display: block; width: 1px; height: 50px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      margin: 0 auto;
+      animation: scrollLine 1.8s infinite;
+    }
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ── STAT BAR ── */
+    .stat-bar {
+      background: var(--dark);
+      padding: 2.4rem 0;
+      border-bottom: 1px solid rgba(201,169,110,.15);
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      color: var(--gold);
+      font-weight: 300;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: .7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+      margin-top: .3rem;
+    }
+    .stat-divider {
+      width: 1px; background: rgba(255,255,255,.1);
+      height: 50px; align-self: center;
+    }
+
+    /* ── SECTION LABELS ── */
+    .section-label {
+      font-size: .68rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--sage);
+      display: block;
+      margin-bottom: .8rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--charcoal);
+    }
+    .section-title em { color: var(--sage); font-style: italic; }
+    .gold-rule {
+      display: block;
+      width: 40px; height: 2px;
+      background: var(--gold);
+      margin: 1.2rem 0 2rem;
+    }
+    .gold-rule.centered { margin-left: auto; margin-right: auto; }
+
+    /* ── ABOUT ── */
+    .about-section { padding: 100px 0; background: var(--cream); }
+    .about-img-wrap { position: relative; }
+    .about-img-main {
+      width: 100%; aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+    }
+    .about-img-accent {
+      position: absolute;
+      width: 55%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      bottom: -40px; right: -30px;
+      border: 6px solid var(--cream);
+      box-shadow: 0 20px 60px rgba(0,0,0,.15);
+    }
+    .about-content { padding: 2rem 0 2rem 3rem; }
+    .about-content p { line-height: 1.9; color: #555; margin-bottom: 1.2rem; font-size: .95rem; }
+
+    /* ── AMENITIES ── */
+    .amenities-section {
+      background: var(--dark);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .amenities-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('https://melbourneweddingvenues.com.au/wp-content/uploads/2025/09/MelbourneWeddingVenueGardens1-scaled.jpg') center/cover;
+      opacity: .07;
+    }
+    .amenities-section .section-title { color: #fff; }
+    .amenities-section .section-label { color: var(--gold-lt); }
+    .amenity-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(201,169,110,.15);
+      padding: 2.2rem 1.8rem;
+      height: 100%;
+      transition: background .3s, border-color .3s, transform .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .amenity-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width .4s;
+    }
+    .amenity-card:hover { background: rgba(255,255,255,.07); border-color: rgba(201,169,110,.4); transform: translateY(-4px); }
+    .amenity-card:hover::after { width: 100%; }
+    .amenity-icon {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      display: block;
+      color: var(--gold);
+    }
+    .amenity-card h4 {
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: .7rem;
+    }
+    .amenity-card p { font-size: .85rem; color: rgba(255,255,255,.5); line-height: 1.7; margin: 0; }
+
+    /* ── GALLERY ── */
+    .gallery-section { padding: 100px 0; background: #f5f1ec; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 220px 220px;
+      gap: 10px;
+    }
+    .gallery-grid .g1 { grid-column: 1 / 3; grid-row: 1; }
+    .gallery-grid .g2 { grid-column: 3; grid-row: 1 / 3; }
+    .gallery-grid .g3 { grid-column: 4; grid-row: 1; }
+    .gallery-grid .g4 { grid-column: 1; grid-row: 2; }
+    .gallery-grid .g5 { grid-column: 4; grid-row: 2; }
+    .gallery-grid .g6 { grid-column: 2; grid-row: 2; }
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(92,122,95,.6) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .4s;
+      display: flex; align-items: flex-end; padding: 1rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay span {
+      color: #fff;
+      font-size: .72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ── PACKAGES ── */
+    .packages-section { padding: 100px 0; background: var(--cream); }
+    .pkg-card {
+      border: 1px solid #e0d8ce;
+      padding: 3rem 2.2rem;
+      text-align: center;
+      position: relative;
+      transition: transform .3s, box-shadow .3s;
+      background: #fff;
+    }
+    .pkg-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,.09); }
+    .pkg-card.featured {
+      background: var(--dark);
+      border-color: var(--gold);
+    }
+    .pkg-card.featured .pkg-name,
+    .pkg-card.featured .pkg-price,
+    .pkg-card.featured li { color: #fff !important; }
+    .pkg-card.featured .pkg-price { color: var(--gold) !important; }
+    .pkg-badge {
+      position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      background: var(--gold);
+      color: #1a1a1a;
+      font-size: .65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: .25rem 1.1rem;
+      font-family: 'Jost', sans-serif;
+    }
+    .pkg-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      color: var(--charcoal);
+    }
+    .pkg-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: var(--sage);
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: .3rem;
+    }
+    .pkg-price sup { font-size: 1.2rem; vertical-align: super; }
+    .pkg-price .per { font-size: .8rem; color: #999; font-family: 'Jost', sans-serif; }
+    .pkg-divider { border: none; border-top: 1px solid #e0d8ce; margin: 1.5rem 0; }
+    .pkg-card.featured .pkg-divider { border-color: rgba(255,255,255,.1); }
+    .pkg-card ul { list-style: none; padding: 0; margin-bottom: 2rem; }
+    .pkg-card li { font-size: .85rem; color: #666; padding: .45rem 0; }
+    .pkg-card li::before { content: '✦'; color: var(--gold); margin-right: .5rem; font-size: .55rem; vertical-align: middle; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section {
+      padding: 100px 0;
+      background: linear-gradient(135deg, #3d5c40 0%, #2b4a2e 100%);
+    }
+    .testimonials-section .section-title { color: #fff; }
+    .testimonials-section .section-label { color: var(--gold-lt); }
+    .testimonials-section .gold-rule { background: var(--gold-lt); }
+    .testi-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      padding: 2.5rem;
+      height: 100%;
+      position: relative;
+    }
+    .testi-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      color: var(--gold);
+      line-height: .6;
+      margin-bottom: 1rem;
+      opacity: .5;
+    }
+    .testi-text {
+      font-size: .9rem;
+      color: rgba(255,255,255,.7);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    .testi-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--gold-lt);
+      font-weight: 400;
+    }
+    .testi-stars { color: var(--gold); font-size: .75rem; margin-bottom: .5rem; letter-spacing: 3px; }
+
+    /* ── FAQ ── */
+    .faq-section { padding: 100px 0; background: var(--cream); }
+    .accordion-item {
+      border: none;
+      border-bottom: 1px solid #e0d8ce !important;
+      background: transparent !important;
+      border-radius: 0 !important;
+    }
+    .accordion-button {
+      background: transparent !important;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--charcoal) !important;
+      padding: 1.3rem 0;
+      box-shadow: none !important;
+    }
+    .accordion-button::after {
+      filter: invert(40%) sepia(30%) saturate(600%) hue-rotate(340deg);
+    }
+    .accordion-body {
+      font-size: .88rem;
+      color: #666;
+      line-height: 1.8;
+      padding: 0 0 1.4rem;
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      padding: 100px 0;
+      background: linear-gradient(135deg, rgba(26,26,26,.7), rgba(92,122,95,.5)),
+                  url('https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenueBallroom1-scaled.jpg') center/cover;
+      text-align: center;
+    }
+    .cta-banner h2 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      color: #fff;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+    .cta-banner h2 em { color: var(--gold); }
+    .cta-banner p { color: rgba(255,255,255,.7); max-width: 500px; margin: 0 auto 2.5rem; font-size: .95rem; }
+    .cta-form .form-control {
+      border: 1px solid rgba(255,255,255,.3);
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      border-radius: 0;
+      padding: .85rem 1.2rem;
+      font-family: 'Jost', sans-serif;
+      font-size: .88rem;
+    }
+    .cta-form .form-control::placeholder { color: rgba(255,255,255,.5); }
+    .cta-form .form-control:focus {
+      background: rgba(255,255,255,.15);
+      border-color: var(--gold);
+      outline: none;
+      box-shadow: none;
+      color: #fff;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 60px 0 30px;
+      border-top: 1px solid rgba(201,169,110,.15);
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      font-style: italic;
+      margin-bottom: .5rem;
+      display: block;
+    }
+    .footer-tagline { font-size: .75rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,.3); }
+    .footer-heading {
+      font-size: .7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+    footer ul { list-style: none; padding: 0; }
+    footer ul li { margin-bottom: .5rem; }
+    footer ul li a {
+      color: rgba(255,255,255,.45);
+      text-decoration: none;
+      font-size: .83rem;
+      transition: color .3s;
+    }
+    footer ul li a:hover { color: var(--gold); }
+    footer p.contact-line {
+      font-size: .83rem;
+      color: rgba(255,255,255,.45);
+      margin-bottom: .4rem;
+    }
+    footer p.contact-line a { color: rgba(255,255,255,.45); text-decoration: none; }
+    footer p.contact-line a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.07);
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      font-size: .75rem;
+      color: rgba(255,255,255,.2);
+      text-align: center;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:992px) {
+      .about-img-accent { display: none; }
+      .about-content { padding: 2rem 0; }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+      .gallery-grid .g1,
+      .gallery-grid .g2,
+      .gallery-grid .g3,
+      .gallery-grid .g4,
+      .gallery-grid .g5,
+      .gallery-grid .g6 {
+        grid-column: auto;
+        grid-row: auto;
+        height: 220px;
+      }
+    }
+    @media(max-width:576px) {
+      .stat-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img src="mwv-logo.webp" alt="MWV Logo" style="height: 50px; width: auto;">
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span style="color:var(--gold); font-size:1.4rem;">☰</span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#amenities">Amenities</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#packages">Packages</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        <li class="nav-item ms-2"><a class="nav-link nav-cta" href="#contact">Book a Tour</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero position-relative">
+  <div>
+    <span class="hero-tag">Melbourne's Finest Wedding Resort</span>
+    <h1>Where Every <em>Love Story</em><br>Finds Its Setting</h1>
+    <p>Nestled 30 minutes from Melbourne's CBD, Seasons 5 Resort offers lush gardens, an iconic gazebo, grand ballroom, and full resort amenities for an unforgettable wedding day.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-gold">Book a Tour</a>
+      <a href="#packages" class="btn-outline-gold">View Packages</a>
+    </div>
+  </div>
+  <div class="scroll-down"><span></span></div>
+</section>
+
+<!-- ── STAT BAR ── -->
+<div class="stat-bar">
+  <div class="container">
+    <div class="d-flex justify-content-center align-items-center flex-wrap gap-4">
+      <div class="stat-item">
+        <div class="stat-num">450+</div>
+        <div class="stat-label">Guests Capacity</div>
+      </div>
+      <div class="stat-divider d-none d-sm-block"></div>
+      <div class="stat-item">
+        <div class="stat-num">30<span style="font-size:1.2rem">min</span></div>
+        <div class="stat-label">From Melbourne CBD</div>
+      </div>
+      <div class="stat-divider d-none d-sm-block"></div>
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Ceremony Spaces</div>
+      </div>
+      <div class="stat-divider d-none d-sm-block"></div>
+      <div class="stat-item">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Availability</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-5 mb-5 mb-lg-0 reveal">
+        <div class="about-img-wrap" style="padding-bottom:40px; padding-right:30px;">
+          <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/09/MelbourneWeddingVenueChapel6-1-scaled.jpg" alt="Chapel" class="about-img-main"/>
+          <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/09/MelbourneWeddingVenueGazebo3-1-1.jpg" alt="Gazebo" class="about-img-accent d-none d-lg-block"/>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal">
+        <div class="about-content">
+          <span class="section-label">About The Resort</span>
+          <h2 class="section-title">Melbourne's Finest <em>Luxury Wedding</em> Destination</h2>
+          <span class="gold-rule"></span>
+          <p>Seasons 5 Resort &amp; Spa is Melbourne's premier luxury resort and function centre, offering everything you need to create an unforgettable event on your most special day.</p>
+          <p>Our picturesque location features lush manicured gardens, a private lake, a peaceful waterfall, and stunning architecture — the ideal backdrop for your cherished wedding photographs and memories.</p>
+          <p>Whether it's a grand celebration seating 450 guests or an intimate gathering, Seasons 5 offers the perfect setting. From the restaurant &amp; bar to the gazebo, onsite chapel, and grand ballroom — we have it all, fully personalised for you.</p>
+          <div class="d-flex gap-3 mt-4 flex-wrap">
+            <a href="https://seasons5.com.au/" target="_blank" class="btn-gold">Visit Official Site</a>
+            <a href="#contact" class="btn-outline-gold" style="color:var(--sage);border-color:var(--sage);">Book a Tour</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AMENITIES ── -->
+<section class="amenities-section" id="amenities">
+  <div class="container position-relative">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">What We Offer</span>
+      <h2 class="section-title">World-Class <em style="color:var(--gold)">Amenities</em></h2>
+      <span class="gold-rule centered"></span>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="amenity-card">
+          <span class="amenity-icon">🍷</span>
+          <h4>Restaurant &amp; Bar</h4>
+          <p>Savour a variety of exquisite dishes and beverages in a sophisticated atmosphere tailored for your celebration.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="amenity-card">
+          <span class="amenity-icon">⛪</span>
+          <h4>Onsite Chapel</h4>
+          <p>A lovely glass-enclosed sanctuary offering panoramic views of the natural surroundings for your ceremony.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="amenity-card">
+          <span class="amenity-icon">🛏️</span>
+          <h4>Onsite Accommodation</h4>
+          <p>Well-appointed rooms and suites designed for comfort — from one-bedroom villas to family accommodations.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="amenity-card">
+          <span class="amenity-icon">🏛️</span>
+          <h4>Grand Ballroom</h4>
+          <p>Our versatile function hall seats up to 450 guests and can be completely personalised for any celebration.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="amenity-card">
+          <span class="amenity-icon">💆</span>
+          <h4>Day Spa</h4>
+          <p>Indulge in our day spa with relaxation massages and treatments — perfect for pre-wedding pampering.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="amenity-card">
+          <span class="amenity-icon">🏊</span>
+          <h4>Pool &amp; Fitness</h4>
+          <p>Take a relaxing dip in the heated swimming pool or stay energised in our fully-equipped fitness centre.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">Visual Stories</span>
+      <h2 class="section-title">A Glimpse of <em>The Magic</em></h2>
+      <span class="gold-rule centered"></span>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item g1">
+        <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenueBallroom1-scaled.jpg" alt="Ballroom"/>
+        <div class="gallery-overlay"><span>The Grand Ballroom</span></div>
+      </div>
+      <div class="gallery-item g2">
+        <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/09/MelbourneWeddingVenueChapel6-1-scaled.jpg" alt="Chapel"/>
+        <div class="gallery-overlay"><span>Onsite Chapel</span></div>
+      </div>
+      <div class="gallery-item g3">
+        <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/09/MelbourneWeddingVenueGazebo4-1-scaled.jpg" alt="Gazebo"/>
+        <div class="gallery-overlay"><span>Garden Gazebo</span></div>
+      </div>
+      <div class="gallery-item g4">
+        <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenueDaySpa1-scaled.jpg" alt="Day Spa"/>
+        <div class="gallery-overlay"><span>Day Spa</span></div>
+      </div>
+      <div class="gallery-item g5">
+        <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/09/MelbourneWeddingVenuePool1-1-scaled.jpg" alt="Pool"/>
+        <div class="gallery-overlay"><span>Heated Pool</span></div>
+      </div>
+      <div class="gallery-item g6">
+        <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/09/MelbourneWeddingVenueGardens1-scaled.jpg" alt="Gardens"/>
+        <div class="gallery-overlay"><span>Manicured Gardens</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PACKAGES ── -->
+<section class="packages-section" id="packages">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">Tailored For You</span>
+      <h2 class="section-title">Packages &amp; <em>Pricing</em></h2>
+      <span class="gold-rule centered"></span>
+      <p style="color:#888;font-size:.9rem;max-width:500px;margin:0 auto;">Every package is fully customisable to your vision. Contact our team for a personalised quote.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4 col-sm-10 reveal">
+        <div class="pkg-card">
+          <div class="pkg-name">Wedding Package</div>
+          <div class="pkg-price"><sup>$</sup>1,200 <span class="per">/ person</span></div>
+          <hr class="pkg-divider"/>
+          <ul>
+            <li>Budget Development</li>
+            <li>Venue Selection</li>
+            <li>Guest Transport</li>
+            <li>Music Selection</li>
+            <li>Photo Gallery</li>
+          </ul>
+          <a href="https://seasons5.com.au/" target="_blank" class="btn-gold" style="width:100%;text-align:center;">Get Started</a>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-10 reveal">
+        <div class="pkg-card featured">
+          <div class="pkg-badge">Most Popular</div>
+          <div class="pkg-name">Function Package</div>
+          <div class="pkg-price"><sup>$</sup>1,200 <span class="per" style="color:rgba(255,255,255,.4)">/ person</span></div>
+          <hr class="pkg-divider"/>
+          <ul>
+            <li>Budget Development</li>
+            <li>Venue Selection</li>
+            <li>Guest Transport</li>
+            <li>Music Selection</li>
+            <li>Photo Gallery</li>
+          </ul>
+          <a href="https://seasons5.com.au/" target="_blank" class="btn-gold" style="width:100%;text-align:center;">Get Started</a>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-10 reveal">
+        <div class="pkg-card">
+          <div class="pkg-name">Venue Hire Package</div>
+          <div class="pkg-price"><sup>$</sup>1,200 <span class="per">/ person</span></div>
+          <hr class="pkg-divider"/>
+          <ul>
+            <li>Budget Development</li>
+            <li>Venue Selection</li>
+            <li>Guest Transport</li>
+            <li>Music Selection</li>
+            <li>Photo Gallery</li>
+          </ul>
+          <a href="https://seasons5.com.au/" target="_blank" class="btn-gold" style="width:100%;text-align:center;">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials-section" id="reviews">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">Client Stories</span>
+      <h2 class="section-title">Words From Our <em style="color:var(--gold-lt)">Couples</em></h2>
+      <span class="gold-rule centered" style="background:var(--gold-lt)"></span>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Our Wedding day turned out beautifully. Siva and his team provided outstanding service to our guests, the food was delicious and we have made new memories forever. Thank you Seasons5.</p>
+          <div class="testi-name">Angela Cooper</div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">The team could not do enough to accommodate us. The reception space looked amazing and the staff were more than happy to assist. The food was incredible — guests were raving about it.</p>
+          <div class="testi-name">Brendon Hatch</div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">We celebrated our anniversary party in December with family and friends. Siva and team were very accommodating and attentive. Lots of compliments from our guests — the ambience was spectacular!</p>
+          <div class="testi-name">Jackie Allada</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="text-center mb-5 reveal">
+          <span class="section-label">Common Questions</span>
+          <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+          <span class="gold-rule centered"></span>
+        </div>
+        <div class="accordion reveal" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Can I tour the function centre before booking?</button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Absolutely! We encourage you to schedule a private tour of our event venues to experience the beautiful settings and amenities Seasons 5 offers firsthand.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Can we host both ceremony and reception at Seasons 5?</button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Absolutely! Seasons 5 provides versatile spaces for both ceremonies and receptions — from the outdoor gazebo and gardens to the grand ballroom. Our team will assist in tailoring everything to your preferences.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">What accommodations are available for guests?</button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">We offer a range of on-site accommodation including one-bedroom villas, two-bedroom villas, Queen Studio villas, and family accommodations for a complete resort experience.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">How many guests can the ballroom accommodate?</button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Our grand ballroom can host receptions for up to 450 guests. It can also close its walls to create a more intimate space, making it ideal for both large and smaller celebrations.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">Is parking available for wedding guests?</button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes, we provide ample complimentary on-site parking for all your guests attending ceremonies and receptions at Seasons 5 Resort.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">What are the operating hours?</button>
+            </h2>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">We are available 24/7. For any queries, reach us at <a href="tel:0383765300" style="color:var(--sage)">03 8376 5***</a> or email <a href="mailto:contact@seasons5.com" style="color:var(--sage)">contact@seasons5.com</a>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA / CONTACT ── -->
+<section class="cta-banner" id="contact">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 reveal">
+        <span class="section-label" style="color:var(--gold-lt);justify-content:center;display:block;text-align:center">Start Your Journey</span>
+        <h2>Begin Your <em>Forever</em><br>at Seasons 5</h2>
+        <p>Book a private tour or enquire about availability. Our wedding coordinators are ready to bring your vision to life.</p>
+        <form class="cta-form">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <input type="text" class="form-control" placeholder="Your Name"/>
+            </div>
+            <div class="col-sm-6">
+              <input type="email" class="form-control" placeholder="Email Address"/>
+            </div>
+            <div class="col-sm-6">
+              <input type="tel" class="form-control" placeholder="Phone Number"/>
+            </div>
+            <div class="col-sm-6">
+              <input type="text" class="form-control" placeholder="Wedding Date"/>
+            </div>
+            <div class="col-12">
+              <textarea class="form-control" rows="3" placeholder="Tell us about your dream wedding…"></textarea>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn-gold" style="width:100%;padding:1rem;">Send Enquiry</button>
+            </div>
+          </div>
+        </form>
+        <div class="mt-4 text-center" style="color:rgba(255,255,255,.5);font-size:.8rem;">
+          Or call us directly: <a href="tel:1300729436" style="color:var(--gold-lt);text-decoration:none;font-size:.9rem;"> 1300 729 436</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <img src="mwv-logo.webp" alt="MWV Logo" style="height: 50px; width: auto; margin-bottom: 0.8rem;">
+        <span class="footer-tagline">Garden &amp; Ballroom Weddings · Melbourne</span>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.35);margin-top:1.2rem;line-height:1.7;">Located just 30 minutes from Melbourne CBD and airport, surrounded by manicured gardens, a private lake, and a peaceful waterfall.</p>
+      </div>
+      <div class="col-lg-2 col-6">
+        <span class="footer-heading">Quick Links</span>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-6">
+        <span class="footer-heading">Venues</span>
+        <ul>
+          <li><a href="#">Ballroom</a></li>
+          <li><a href="#">Garden Gazebo</a></li>
+          <li><a href="#">Onsite Chapel</a></li>
+          <li><a href="#">Function Hall</a></li>
+          <li><a href="#">Outdoor Spaces</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <span class="footer-heading">Contact</span>
+        <p class="contact-line">📞 <a href="tel:1300729436">1300 729 436</a></p>
+        <p class="contact-line">✉️ <a href="mailto:info@mwv.au">info@mwv.au</a></p>
+        <p class="contact-line">📍 Point Cook, Melbourne VIC</p>
+        <p class="contact-line">🌐 <a href="https://seasons5.com.au/" target="_blank">seasons5.com.au</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Seasons 5 Resort & Melbourne Wedding Venues — All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger children in same row
+  document.querySelectorAll('.row').forEach(row => {
+    const revealKids = row.querySelectorAll(':scope > [class*="col"] > .reveal, :scope > [class*="col"].reveal');
+    revealKids.forEach((el, i) => el.style.transitionDelay = `${i * 0.1}s`);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Marybrooke Manor — Forest Wedding Venue, Dandenong Ranges</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --void:     #080e09;
+      --deep:     #111a12;
+      --forest:   #1b2e1d;
+      --moss:     #3a5c3d;
+      --sage:     #7a9e6e;
+      --mist:     #c5d4bc;
+      --parchment:#f0ede6;
+      --warm-wh:  #faf8f4;
+      --gold:     #b89a5a;
+      --gold-lt:  #d4bc82;
+      --stone:    #7a8070;
+      --charcoal: #2a2e2b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Spectral', serif;
+      background: var(--void);
+      color: var(--parchment);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+    h1,h2,h3,h4,h5 { font-family: 'Cinzel', serif; }
+
+    /* ═══════════════════════════════════
+       STICKY SIDE NAV DOTS
+    ═══════════════════════════════════ */
+    .side-nav {
+      position: fixed;
+      right: 1.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      gap: .9rem;
+      align-items: center;
+    }
+    .side-dot {
+      width: 8px; height: 8px;
+      border: 1px solid rgba(197,212,188,.4);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      transition: background .3s, border-color .3s, transform .3s;
+      position: relative;
+    }
+    .side-dot::after {
+      content: attr(data-label);
+      position: absolute;
+      right: calc(100% + 10px);
+      top: 50%; transform: translateY(-50%);
+      font-family: 'Cinzel', serif;
+      font-size: .55rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(197,212,188,.5);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity .3s;
+      pointer-events: none;
+    }
+    .side-dot:hover::after { opacity: 1; }
+    .side-dot.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      transform: scale(1.4);
+    }
+    .side-dot:hover { border-color: var(--mist); }
+
+    /* ═══════════════════════════════════
+       STICKY BOTTOM BOOKING BAR
+    ═══════════════════════════════════ */
+    .booking-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(8,14,9,.92);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(184,154,90,.25);
+      padding: .85rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 980;
+      gap: 1rem;
+      flex-wrap: wrap;
+      transform: translateY(100%);
+      transition: transform .5s ease;
+    }
+    .booking-bar.visible { transform: translateY(0); }
+    .bar-text {
+      font-family: 'Spectral', serif;
+      font-size: .82rem;
+      color: rgba(197,212,188,.6);
+      font-style: italic;
+    }
+    .bar-text strong {
+      font-family: 'Cinzel', serif;
+      color: var(--mist);
+      font-style: normal;
+      font-size: .8rem;
+      letter-spacing: 1px;
+    }
+    .bar-actions { display: flex; gap: .8rem; align-items: center; }
+    .bar-phone {
+      font-family: 'Cinzel', serif;
+      font-size: .8rem; letter-spacing: 1.5px;
+      color: var(--gold-lt);
+      text-decoration: none;
+      transition: color .3s;
+    }
+    .bar-phone:hover { color: #fff; }
+    .bar-btn {
+      background: var(--gold);
+      color: var(--void);
+      border: none;
+      padding: .55rem 1.6rem;
+      font-family: 'Cinzel', serif;
+      font-size: .72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: 600;
+      transition: background .3s;
+    }
+    .bar-btn:hover { background: var(--gold-lt); color: var(--void); }
+
+    /* ═══════════════════════════════════
+       TOP NAV
+    ═══════════════════════════════════ */
+    .topnav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 950;
+      padding: 1.4rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background .4s, padding .4s;
+    }
+    .topnav.scrolled {
+      background: rgba(8,14,9,.95);
+      backdrop-filter: blur(14px);
+      padding: .9rem 3rem;
+      border-bottom: 1px solid rgba(184,154,90,.15);
+    }
+    .logo-mark {
+      display: flex; align-items: center; gap: .9rem;
+      text-decoration: none;
+    }
+    .logo-ring {
+      width: 44px; height: 44px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .logo-ring::before {
+      content: '';
+      position: absolute; inset: 5px;
+      border: 1px solid rgba(184,154,90,.3);
+      border-radius: 50%;
+    }
+    .logo-ring span {
+      font-family: 'Cinzel', serif;
+      font-size: .95rem; color: var(--gold-lt); font-weight: 600;
+    }
+    .logo-text { line-height: 1.15; }
+    .logo-text strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: .88rem; font-weight: 600;
+      color: #fff; letter-spacing: 1px;
+    }
+    .logo-text small {
+      font-family: 'Spectral', serif;
+      font-size: .65rem; font-style: italic;
+      color: rgba(197,212,188,.5);
+      letter-spacing: .5px;
+    }
+    .nav-links { display: flex; align-items: center; gap: .2rem; }
+    .nav-links a {
+      font-family: 'Cinzel', serif;
+      font-size: .65rem; letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(197,212,188,.55);
+      text-decoration: none;
+      padding: .4rem .85rem;
+      transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--gold-lt); }
+    .nav-book {
+      border: 1px solid var(--gold) !important;
+      color: var(--gold) !important;
+      padding: .4rem 1.2rem !important;
+      transition: background .3s, color .3s !important;
+    }
+    .nav-book:hover { background: var(--gold) !important; color: var(--void) !important; }
+    .nav-toggle {
+      display: none;
+      background: none; border: none;
+      color: var(--mist); font-size: 1.4rem; cursor: pointer;
+    }
+    .mobile-menu {
+      display: none !important;
+    }
+
+    /* ═══════════════════════════════════
+       HERO — diagonal cropped
+    ═══════════════════════════════════ */
+    .hero {
+      position: relative;
+      height: 100vh; min-height: 680px;
+      overflow: hidden;
+    }
+    .hero-img {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(160deg, rgba(8,14,9,.85) 0%, rgba(8,14,9,.3) 50%, rgba(8,14,9,.7) 100%),
+        url('https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/marybrooke-manor-entrance.jpg.webp') center/cover no-repeat;
+      transform: scale(1.04);
+      animation: slowZoom 10s ease forwards;
+    }
+    @keyframes slowZoom { to { transform: scale(1); } }
+
+    /* diagonal bottom cut */
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 120px;
+      background: var(--void);
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+      z-index: 2;
+    }
+
+    /* floating mist particles */
+    .mist-layer {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        radial-gradient(ellipse 60% 30% at 20% 70%, rgba(122,158,110,.08), transparent),
+        radial-gradient(ellipse 40% 20% at 80% 80%, rgba(197,212,188,.06), transparent);
+      animation: mistDrift 8s ease-in-out infinite alternate;
+    }
+    @keyframes mistDrift {
+      from { opacity: .5; transform: translateX(-10px); }
+      to   { opacity: 1;  transform: translateX(10px); }
+    }
+
+    .hero-content {
+      position: relative; z-index: 3;
+      height: 100%; display: flex;
+      flex-direction: column; justify-content: center;
+      padding: 0 6rem;
+      max-width: 800px;
+    }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: .8rem;
+      font-family: 'Cinzel', serif;
+      font-size: .62rem; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1.6rem;
+      opacity: 0; animation: fadeSlideUp .8s .3s forwards;
+    }
+    .hero-kicker-line { width: 36px; height: 1px; background: var(--gold); }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 400; color: #fff;
+      line-height: 1.05; letter-spacing: 1px;
+      margin-bottom: 1.4rem;
+      opacity: 0; animation: fadeSlideUp .9s .5s forwards;
+    }
+    .hero h1 em {
+      display: block;
+      font-style: italic;
+      font-family: 'Spectral', serif;
+      font-size: .7em;
+      color: var(--mist);
+      font-weight: 300;
+      letter-spacing: 2px;
+    }
+    .hero-desc {
+      font-size: 1rem; line-height: 1.9;
+      color: rgba(197,212,188,.65);
+      font-style: italic;
+      max-width: 520px;
+      margin-bottom: 2.8rem;
+      opacity: 0; animation: fadeSlideUp 1s .7s forwards;
+    }
+    .hero-ctas {
+      display: flex; gap: 1.2rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeSlideUp 1s .9s forwards;
+    }
+    .btn-forest {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold-lt);
+      font-family: 'Cinzel', serif;
+      font-size: .7rem; letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: .95rem 2.4rem;
+      text-decoration: none; display: inline-block;
+      transition: background .35s, color .35s, transform .25s;
+    }
+    .btn-forest:hover { background: var(--gold); color: var(--void); transform: translateY(-2px); }
+    .btn-forest-fill {
+      background: var(--moss);
+      border: 1px solid var(--moss);
+      color: var(--mist);
+      font-family: 'Cinzel', serif;
+      font-size: .7rem; letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: .95rem 2.4rem;
+      text-decoration: none; display: inline-block;
+      transition: background .35s, color .35s, transform .25s;
+    }
+    .btn-forest-fill:hover { background: var(--sage); border-color: var(--sage); color: #fff; transform: translateY(-2px); }
+
+    /* scroll nudge */
+    .hero-scroll-nudge {
+      position: absolute; bottom: 6rem; left: 6rem;
+      z-index: 3;
+      display: flex; align-items: center; gap: .8rem;
+      opacity: 0; animation: fadeIn 1s 1.5s forwards;
+    }
+    .scroll-nudge-bar { width: 40px; height: 1px; background: rgba(197,212,188,.3); }
+    .scroll-nudge-text {
+      font-family: 'Cinzel', serif;
+      font-size: .58rem; letter-spacing: 3px;
+      text-transform: uppercase; color: rgba(197,212,188,.35);
+    }
+    .scroll-nudge-dot {
+      width: 6px; height: 6px;
+      border: 1px solid rgba(197,212,188,.4);
+      border-radius: 50%;
+      animation: dotPulse 2s infinite;
+    }
+    @keyframes dotPulse {
+      0%,100% { opacity: .3; transform: scale(1); }
+      50%      { opacity: 1;  transform: scale(1.5); }
+    }
+
+    /* hero corner stats */
+    .hero-stats {
+      position: absolute; bottom: 7rem; right: 4rem;
+      z-index: 3;
+      display: flex; flex-direction: column; gap: 1.4rem;
+      opacity: 0; animation: fadeIn 1.2s 1.2s forwards;
+    }
+    .hero-stat { text-align: right; }
+    .hero-stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem; color: var(--gold);
+      font-weight: 600; line-height: 1;
+    }
+    .hero-stat-lbl {
+      font-family: 'Spectral', serif;
+      font-size: .72rem; font-style: italic;
+      color: rgba(197,212,188,.4); letter-spacing: .5px;
+    }
+    .hero-stat-div { width: 30px; height: 1px; background: rgba(184,154,90,.3); margin: .8rem 0 .8rem auto; }
+
+    /* ═══════════════════════════════════
+       INTRO — forest philosophy
+    ═══════════════════════════════════ */
+    .intro-section {
+      background: var(--void);
+      padding: 110px 0 80px;
+      position: relative;
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 6rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+    .intro-left { position: relative; }
+    .intro-img-main {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+      filter: brightness(.85);
+    }
+    .intro-img-frame {
+      position: absolute;
+      top: -20px; left: -20px;
+      right: 20px; bottom: 20px;
+      border: 1px solid rgba(184,154,90,.2);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .intro-img-caption {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      background: rgba(8,14,9,.8);
+      backdrop-filter: blur(8px);
+      border-left: 2px solid var(--gold);
+      padding: .6rem 1rem;
+      font-family: 'Spectral', serif;
+      font-size: .75rem; font-style: italic;
+      color: var(--mist);
+    }
+    .intro-right {}
+    .intro-eyebrow {
+      display: flex; align-items: center; gap: .8rem;
+      font-family: 'Cinzel', serif;
+      font-size: .62rem; letter-spacing: 3.5px;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .intro-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+    .intro-right h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 400; color: var(--warm-wh);
+      line-height: 1.2; margin-bottom: 1.5rem;
+      letter-spacing: .5px;
+    }
+    .intro-right h2 em {
+      font-style: italic;
+      font-family: 'Spectral', serif;
+      color: var(--mist); font-weight: 300;
+    }
+    .intro-right p {
+      font-size: .92rem; line-height: 1.9;
+      color: rgba(197,212,188,.55);
+      margin-bottom: 1.2rem;
+    }
+    .intro-link {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-family: 'Cinzel', serif;
+      font-size: .68rem; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold);
+      text-decoration: none;
+      margin-top: 1rem;
+      transition: gap .3s, color .3s;
+    }
+    .intro-link:hover { gap: 1rem; color: var(--gold-lt); }
+    .intro-link::after { content: '→'; font-size: .9em; }
+
+    /* ═══════════════════════════════════
+       DIAGONAL DIVIDER
+    ═══════════════════════════════════ */
+    .diag-divider {
+      height: 90px;
+      position: relative;
+      overflow: hidden;
+    }
+    .diag-divider.from-void {
+      background: var(--forest);
+    }
+    .diag-divider.from-void::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--void);
+      clip-path: polygon(0 0, 100% 0, 100% 100%);
+    }
+    .diag-divider.to-void {
+      background: var(--void);
+    }
+    .diag-divider.to-void::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--forest);
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+    }
+
+    /* ═══════════════════════════════════
+       FOREST FEATURES — floating dark cards
+    ═══════════════════════════════════ */
+    .features-section {
+      background: var(--forest);
+      padding: 90px 0 110px;
+      position: relative;
+      overflow: hidden;
+    }
+    .features-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/marybrooke-manor-wedding.webp') center/cover no-repeat;
+      opacity: .07;
+    }
+    .features-header {
+      text-align: center; margin-bottom: 4rem; position: relative;
+    }
+    .feat-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .62rem; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--sage);
+      display: block; margin-bottom: .9rem;
+    }
+    .features-header h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 400; color: var(--warm-wh);
+    }
+    .features-header h2 em {
+      font-style: italic; font-family: 'Spectral', serif;
+      color: var(--mist); font-weight: 300;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      max-width: 1300px; margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .feat-card {
+      background: rgba(8,14,9,.6);
+      border: 1px solid rgba(122,158,110,.12);
+      padding: 2.5rem 1.8rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background .4s, border-color .4s, transform .35s;
+    }
+    .feat-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--sage), transparent);
+      transform: scaleX(0);
+      transition: transform .4s;
+    }
+    .feat-card:hover { background: rgba(26,46,29,.8); border-color: rgba(122,158,110,.35); transform: translateY(-4px); }
+    .feat-card:hover::before { transform: scaleX(1); }
+    .feat-icon {
+      font-size: 2rem; display: block; margin-bottom: 1.2rem;
+      filter: grayscale(.2);
+    }
+    .feat-card h4 {
+      font-size: .82rem; font-weight: 600;
+      color: var(--mist); margin-bottom: .7rem;
+      letter-spacing: .5px;
+    }
+    .feat-card p {
+      font-size: .78rem; color: rgba(197,212,188,.4);
+      line-height: 1.7; font-style: italic;
+    }
+
+    /* ═══════════════════════════════════
+       FOREST STORY — full width text + diagonal img
+    ═══════════════════════════════════ */
+    .story-section {
+      background: var(--void);
+      padding: 100px 0;
+    }
+    .story-inner {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 0;
+      max-width: 100%;
+      overflow: hidden;
+    }
+    .story-text-panel {
+      padding: 80px max(4rem, calc((100vw - 1200px) / 2 + 3rem)) 80px max(4rem, calc((100vw - 1200px) / 2 + 3rem));
+      background: var(--void);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .story-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .62rem; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--gold);
+      display: block; margin-bottom: 1rem;
+    }
+    .story-text-panel h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+      font-weight: 400; color: var(--warm-wh);
+      line-height: 1.2; margin-bottom: 1.5rem;
+    }
+    .story-text-panel h2 em {
+      font-style: italic; font-family: 'Spectral', serif;
+      color: var(--mist); font-weight: 300;
+    }
+    .story-bullets { list-style: none; padding: 0; margin-bottom: 2rem; }
+    .story-bullets li {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: .75rem 0;
+      border-bottom: 1px solid rgba(122,158,110,.1);
+      font-size: .86rem; color: rgba(197,212,188,.55);
+      line-height: 1.7; font-style: italic;
+    }
+    .story-bullets li::before {
+      content: '◈';
+      color: var(--sage); font-size: .7rem; flex-shrink: 0;
+      margin-top: .3rem;
+    }
+    .story-img-panel {
+      position: relative; overflow: hidden;
+      clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+    }
+    .story-img-panel img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      filter: brightness(.75) saturate(1.1);
+      transition: transform .8s ease;
+    }
+    .story-img-panel:hover img { transform: scale(1.04); }
+    .story-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(8,14,9,.4), transparent 60%);
+    }
+
+    /* ═══════════════════════════════════
+       GALLERY — irregular mosaic
+    ═══════════════════════════════════ */
+    .gallery-section {
+      background: var(--deep);
+      padding: 100px 0;
+      overflow: hidden;
+    }
+    .gallery-header {
+      text-align: center; margin-bottom: 3rem;
+    }
+    .gal-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .62rem; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--sage);
+      display: block; margin-bottom: .8rem;
+    }
+    .gallery-header h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 400; color: var(--warm-wh);
+    }
+    .gallery-header h2 em {
+      font-style: italic; font-family: 'Spectral', serif;
+      color: var(--mist); font-weight: 300;
+    }
+    /* mosaic layout */
+    .mosaic {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr 1fr 1.2fr;
+      grid-template-rows: 280px 200px 320px;
+      gap: 4px;
+      max-width: 1400px; margin: 0 auto;
+    }
+    .mos { position: relative; overflow: hidden; }
+    .mos img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s ease, filter .5s; filter: brightness(.8) saturate(.9); }
+    .mos:hover img { transform: scale(1.06); filter: brightness(.95) saturate(1.1); }
+    .mos-overlay { position: absolute; inset: 0; background: rgba(8,14,9,.25); transition: background .4s; }
+    .mos:hover .mos-overlay { background: rgba(8,14,9,.1); }
+    /* span rules */
+    .mos-a { grid-column: 1; grid-row: 1 / 3; }
+    .mos-b { grid-column: 2; grid-row: 1; }
+    .mos-c { grid-column: 3; grid-row: 1; }
+    .mos-d { grid-column: 4; grid-row: 1 / 3; }
+    .mos-e { grid-column: 2 / 4; grid-row: 2; }
+    .mos-f { grid-column: 1 / 3; grid-row: 3; }
+    .mos-g { grid-column: 3; grid-row: 3; }
+    .mos-h { grid-column: 4; grid-row: 3; }
+
+    /* ═══════════════════════════════════
+       PACKAGES — horizontal slider
+    ═══════════════════════════════════ */
+    .packages-section {
+      background: var(--void);
+      padding: 100px 0;
+      overflow: hidden;
+    }
+    .pkg-header { text-align: center; margin-bottom: 3rem; }
+    .pkg-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .62rem; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--gold);
+      display: block; margin-bottom: .8rem;
+    }
+    .pkg-header h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 400; color: var(--warm-wh);
+    }
+    .pkg-header h2 em {
+      font-style: italic; font-family: 'Spectral', serif;
+      color: var(--mist); font-weight: 300;
+    }
+    .pkg-slider-wrap {
+      position: relative;
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+    }
+    .pkg-slider {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .pkg-slide {
+      padding: 3.5rem 2.8rem;
+      border: 1px solid rgba(122,158,110,.12);
+      position: relative;
+      background: rgba(17,26,18,.5);
+      transition: background .4s, border-color .4s;
+      overflow: hidden;
+    }
+    .pkg-slide::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--moss);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .5s;
+    }
+    .pkg-slide:hover { background: rgba(26,46,29,.6); border-color: rgba(122,158,110,.3); }
+    .pkg-slide:hover::before { transform: scaleX(1); }
+    .pkg-slide.featured {
+      background: var(--forest);
+      border-color: rgba(184,154,90,.4);
+    }
+    .pkg-slide.featured::before { background: var(--gold); transform: scaleX(1); }
+    .pkg-featured-tag {
+      position: absolute; top: 0; right: 0;
+      background: var(--gold);
+      color: var(--void);
+      font-family: 'Cinzel', serif;
+      font-size: .55rem; letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: .3rem .9rem;
+      font-weight: 600;
+    }
+    .pkg-number {
+      font-family: 'Cinzel', serif;
+      font-size: 5rem; font-weight: 700;
+      color: rgba(184,154,90,.07);
+      line-height: 1;
+      position: absolute; top: 1.5rem; right: 1.5rem;
+    }
+    .pkg-slide-icon { font-size: 1.6rem; margin-bottom: 1.2rem; display: block; }
+    .pkg-slide-name {
+      font-size: 1.1rem; font-weight: 600;
+      color: var(--mist); letter-spacing: 1px;
+      margin-bottom: .5rem;
+    }
+    .pkg-slide.featured .pkg-slide-name { color: #fff; }
+    .pkg-price {
+      font-family: 'Spectral', serif;
+      font-size: 3.2rem; color: var(--gold);
+      font-style: italic; line-height: 1;
+    }
+    .pkg-price-note { font-size: .72rem; color: rgba(197,212,188,.3); margin-top: .2rem; margin-bottom: 1.5rem; }
+    .pkg-hr { border: none; border-top: 1px solid rgba(122,158,110,.12); margin-bottom: 1.5rem; }
+    .pkg-slide.featured .pkg-hr { border-color: rgba(184,154,90,.2); }
+    .pkg-list { list-style: none; padding: 0; margin-bottom: 2rem; }
+    .pkg-list li {
+      font-size: .82rem; color: rgba(197,212,188,.45);
+      padding: .45rem 0;
+      border-bottom: 1px solid rgba(122,158,110,.07);
+      display: flex; gap: .7rem; align-items: center;
+      font-style: italic;
+    }
+    .pkg-slide.featured .pkg-list li { color: rgba(197,212,188,.65); }
+    .pkg-list li::before { content: '✦'; color: var(--sage); font-size: .45rem; flex-shrink: 0; }
+    .pkg-slide.featured .pkg-list li::before { color: var(--gold-lt); }
+    .btn-pkg-forest {
+      display: block; text-align: center;
+      border: 1px solid rgba(122,158,110,.4);
+      color: var(--mist);
+      font-family: 'Cinzel', serif;
+      font-size: .68rem; letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: .85rem;
+      text-decoration: none;
+      transition: background .3s, border-color .3s, color .3s;
+    }
+    .btn-pkg-forest:hover { background: var(--moss); border-color: var(--moss); color: #fff; }
+    .btn-pkg-gold {
+      display: block; text-align: center;
+      background: var(--gold);
+      color: var(--void);
+      font-family: 'Cinzel', serif;
+      font-size: .68rem; letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: .85rem;
+      text-decoration: none; font-weight: 600;
+      transition: background .3s;
+    }
+    .btn-pkg-gold:hover { background: var(--gold-lt); color: var(--void); }
+
+    /* ═══════════════════════════════════
+       REVIEWS — large pull-quote carousel
+    ═══════════════════════════════════ */
+    .reviews-section {
+      background: var(--forest);
+      padding: 100px 0;
+      position: relative; overflow: hidden;
+    }
+    .reviews-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(58,92,61,.25), transparent);
+    }
+    .reviews-header { text-align: center; margin-bottom: 4rem; position: relative; }
+    .rev-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .62rem; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--sage);
+      display: block; margin-bottom: .8rem;
+    }
+    .reviews-header h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 400; color: var(--warm-wh);
+    }
+    .reviews-header h2 em {
+      font-style: italic; font-family: 'Spectral', serif;
+      color: var(--mist); font-weight: 300;
+    }
+    /* large central quote */
+    .quote-stage {
+      max-width: 800px; margin: 0 auto;
+      text-align: center; position: relative;
+      padding: 0 2rem;
+    }
+    .big-quotemark {
+      font-family: 'Spectral', serif;
+      font-size: 9rem; color: rgba(122,158,110,.12);
+      line-height: .5; display: block;
+      margin-bottom: -.5rem;
+    }
+    .quote-stars { color: var(--gold); font-size: .8rem; letter-spacing: 4px; margin-bottom: 1.5rem; }
+    .quote-main-text {
+      font-family: 'Spectral', serif;
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      font-style: italic; color: var(--parchment);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+      min-height: 120px;
+      transition: opacity .4s;
+    }
+    .quote-author-name {
+      font-family: 'Cinzel', serif;
+      font-size: .82rem; letter-spacing: 2px;
+      color: var(--gold); display: block; margin-bottom: .2rem;
+    }
+    .quote-author-detail {
+      font-family: 'Spectral', serif;
+      font-size: .75rem; font-style: italic;
+      color: rgba(197,212,188,.4);
+    }
+    /* dot controls */
+    .quote-dots {
+      display: flex; justify-content: center; gap: .6rem; margin-top: 2.5rem;
+    }
+    .qdot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(197,212,188,.2);
+      cursor: pointer;
+      transition: background .3s, transform .3s;
+    }
+    .qdot.active { background: var(--gold); transform: scale(1.4); }
+    /* mini reviews row */
+    .mini-reviews {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      margin-top: 4rem;
+      background: rgba(122,158,110,.08);
+    }
+    .mini-rev {
+      background: rgba(8,14,9,.4);
+      padding: 1.8rem;
+      transition: background .3s;
+    }
+    .mini-rev:hover { background: rgba(26,46,29,.6); }
+    .mini-stars { color: var(--gold); font-size: .62rem; letter-spacing: 3px; margin-bottom: .7rem; }
+    .mini-text {
+      font-size: .8rem; color: rgba(197,212,188,.45);
+      font-style: italic; line-height: 1.65;
+      margin-bottom: .9rem;
+    }
+    .mini-name {
+      font-family: 'Cinzel', serif;
+      font-size: .65rem; letter-spacing: 1.5px;
+      color: var(--sage);
+    }
+
+    /* ═══════════════════════════════════
+       FOREST FEATURES — 5 items list
+    ═══════════════════════════════════ */
+    .why-section {
+      background: var(--void);
+      padding: 100px 0;
+    }
+    .why-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      max-width: 1200px; margin: 0 auto; padding: 0 3rem;
+      align-items: center;
+    }
+    .why-img { position: relative; overflow: hidden; }
+    .why-img img {
+      width: 100%; display: block;
+      aspect-ratio: 4/5; object-fit: cover;
+      filter: brightness(.75);
+    }
+    .why-img-badge {
+      position: absolute; bottom: 2rem; right: -1.5rem;
+      background: var(--void);
+      border: 1px solid rgba(184,154,90,.3);
+      padding: 1.5rem;
+      width: 150px; text-align: center;
+    }
+    .why-badge-num {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem; color: var(--gold);
+      font-weight: 600; line-height: 1;
+    }
+    .why-badge-txt {
+      font-size: .65rem; font-style: italic;
+      color: rgba(197,212,188,.4);
+      margin-top: .3rem; line-height: 1.4;
+    }
+    .why-text {}
+    .why-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .62rem; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--gold);
+      display: block; margin-bottom: 1rem;
+    }
+    .why-text h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+      font-weight: 400; color: var(--warm-wh);
+      line-height: 1.2; margin-bottom: 2rem;
+    }
+    .why-text h2 em {
+      font-style: italic; font-family: 'Spectral', serif;
+      color: var(--mist); font-weight: 300;
+    }
+    .why-list { list-style: none; padding: 0; }
+    .why-item {
+      display: flex; gap: 1.5rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(122,158,110,.1);
+      transition: padding-left .3s;
+      cursor: default;
+    }
+    .why-item:hover { padding-left: .5rem; }
+    .why-item-icon {
+      font-size: 1.4rem; flex-shrink: 0;
+      width: 40px; text-align: center;
+      margin-top: .1rem;
+    }
+    .why-item-body {}
+    .why-item-title {
+      font-family: 'Cinzel', serif;
+      font-size: .78rem; font-weight: 600;
+      color: var(--mist); letter-spacing: .5px;
+      margin-bottom: .3rem;
+    }
+    .why-item-desc {
+      font-size: .8rem; color: rgba(197,212,188,.4);
+      font-style: italic; line-height: 1.65;
+    }
+
+    /* ═══════════════════════════════════
+       FAQ — two column with forest line
+    ═══════════════════════════════════ */
+    .faq-section {
+      background: var(--deep);
+      padding: 100px 0;
+    }
+    .faq-wrap {
+      max-width: 1100px; margin: 0 auto; padding: 0 3rem;
+    }
+    .faq-header { margin-bottom: 3.5rem; }
+    .faq-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .62rem; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--sage);
+      display: block; margin-bottom: .8rem;
+    }
+    .faq-header h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 400; color: var(--warm-wh);
+    }
+    .faq-header h2 em {
+      font-style: italic; font-family: 'Spectral', serif;
+      color: var(--mist); font-weight: 300;
+    }
+    .faq-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 4rem;
+    }
+    .faq-entry {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(122,158,110,.1);
+      cursor: pointer;
+    }
+    .faq-entry:last-child { border-bottom: none; }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: start;
+      gap: 1rem;
+    }
+    .faq-q-text {
+      font-family: 'Cinzel', serif;
+      font-size: .85rem; font-weight: 400;
+      color: rgba(197,212,188,.7);
+      line-height: 1.4; letter-spacing: .3px;
+      transition: color .3s;
+    }
+    .faq-entry.open .faq-q-text { color: var(--gold-lt); }
+    .faq-q-arrow {
+      color: rgba(122,158,110,.5);
+      font-size: 1rem; flex-shrink: 0;
+      transition: transform .35s, color .3s;
+      margin-top: .1rem;
+    }
+    .faq-entry.open .faq-q-arrow { transform: rotate(45deg); color: var(--gold); }
+    .faq-a {
+      font-size: .82rem; color: rgba(197,212,188,.35);
+      font-style: italic; line-height: 1.75;
+      max-height: 0; overflow: hidden;
+      transition: max-height .4s ease, padding .3s;
+    }
+    .faq-entry.open .faq-a { max-height: 200px; padding-top: .8rem; }
+
+    /* ═══════════════════════════════════
+       CONTACT — immersive forest overlay
+    ═══════════════════════════════════ */
+    .contact-section {
+      position: relative; overflow: hidden;
+      min-height: 700px;
+      display: flex; align-items: center;
+    }
+    .contact-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(135deg, rgba(8,14,9,.95) 0%, rgba(8,14,9,.75) 40%, rgba(27,46,29,.8) 100%),
+        url('https://melbourneweddingvenues.com.au/wp-content/uploads/2025/09/14-MichaelBriggsPhotography4-3.jpg') center/cover no-repeat;
+    }
+    .contact-section::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background: repeating-linear-gradient(
+        90deg, transparent, transparent 80px,
+        rgba(122,158,110,.03) 80px, rgba(122,158,110,.03) 81px
+      );
+    }
+    .contact-content {
+      position: relative; z-index: 2;
+      width: 100%; padding: 80px 0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      max-width: 1100px; margin: 0 auto; padding: 0 3rem;
+      align-items: start;
+    }
+    .contact-left {}
+    .contact-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .62rem; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--gold);
+      display: block; margin-bottom: 1rem;
+    }
+    .contact-left h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 400; color: var(--warm-wh);
+      line-height: 1.2; margin-bottom: 1rem;
+    }
+    .contact-left h2 em {
+      font-style: italic; font-family: 'Spectral', serif;
+      color: var(--mist); font-weight: 300;
+    }
+    .contact-left p {
+      font-size: .88rem; color: rgba(197,212,188,.45);
+      font-style: italic; line-height: 1.8; margin-bottom: 2rem;
+    }
+    .contact-info-block { display: flex; flex-direction: column; gap: 1rem; }
+    .ci-row { display: flex; gap: .9rem; align-items: flex-start; }
+    .ci-icon { color: var(--sage); font-size: 1rem; flex-shrink: 0; margin-top: .15rem; }
+    .ci-label {
+      font-family: 'Cinzel', serif;
+      font-size: .58rem; letter-spacing: 2.5px;
+      text-transform: uppercase; color: rgba(197,212,188,.3);
+      display: block; margin-bottom: .15rem;
+    }
+    .ci-val { font-size: .84rem; color: rgba(197,212,188,.55); font-style: italic; }
+    .ci-val a { color: rgba(197,212,188,.55); text-decoration: none; transition: color .3s; }
+    .ci-val a:hover { color: var(--gold-lt); }
+    .contact-form {}
+    .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .cf-field { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    .cf-field label {
+      font-family: 'Cinzel', serif;
+      font-size: .58rem; letter-spacing: 2.5px;
+      text-transform: uppercase; color: rgba(197,212,188,.3);
+    }
+    .cf-field input, .cf-field textarea, .cf-field select {
+      background: rgba(197,212,188,.05);
+      border: 1px solid rgba(122,158,110,.2);
+      color: var(--mist);
+      padding: .9rem 1.1rem;
+      font-family: 'Spectral', serif; font-size: .87rem; font-style: italic;
+      outline: none; border-radius: 0;
+      transition: border-color .3s, background .3s;
+      -webkit-appearance: none;
+    }
+    .cf-field input::placeholder, .cf-field textarea::placeholder { color: rgba(197,212,188,.2); }
+    .cf-field input:focus, .cf-field textarea:focus, .cf-field select:focus {
+      border-color: var(--sage);
+      background: rgba(58,92,61,.1);
+    }
+    .cf-field select option { background: var(--forest); }
+    .cf-field textarea { resize: none; }
+    .btn-submit-forest {
+      width: 100%; background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold-lt);
+      font-family: 'Cinzel', serif;
+      font-size: .72rem; letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 1.1rem;
+      cursor: pointer;
+      transition: background .3s, color .3s;
+    }
+    .btn-submit-forest:hover { background: var(--gold); color: var(--void); }
+
+    /* ═══════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════ */
+    footer {
+      background: var(--void);
+      border-top: 1px solid rgba(184,154,90,.15);
+      padding-bottom: 80px; /* space for booking bar */
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding: 60px 3rem 3rem;
+      max-width: 1200px; margin: 0 auto;
+      border-bottom: 1px solid rgba(122,158,110,.08);
+    }
+    .footer-brand-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem; font-weight: 600;
+      color: var(--warm-wh); letter-spacing: 1px;
+    }
+    .footer-brand-sub {
+      font-family: 'Spectral', serif;
+      font-size: .75rem; font-style: italic;
+      color: rgba(197,212,188,.3); margin-top: .3rem; display: block;
+    }
+    .footer-desc {
+      font-size: .8rem; color: rgba(197,212,188,.25);
+      font-style: italic; line-height: 1.75; margin-top: 1.2rem;
+    }
+    .footer-col-head {
+      font-family: 'Cinzel', serif;
+      font-size: .6rem; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--sage);
+      display: block; margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; padding: 0; }
+    .footer-col li { margin-bottom: .5rem; }
+    .footer-col a {
+      font-size: .8rem; color: rgba(197,212,188,.28);
+      text-decoration: none; font-style: italic;
+      transition: color .3s;
+    }
+    .footer-col a:hover { color: var(--gold-lt); }
+    .footer-bottom {
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 1rem;
+      padding: 1.5rem 3rem; max-width: 1200px; margin: 0 auto;
+    }
+    .footer-copy {
+      font-size: .7rem; color: rgba(197,212,188,.18);
+      font-style: italic;
+    }
+    .footer-links-row { display: flex; gap: 1.5rem; }
+    .footer-links-row a {
+      font-size: .68rem; color: rgba(197,212,188,.18);
+      text-decoration: none; font-family: 'Cinzel', serif;
+      letter-spacing: 1px;
+    }
+    .footer-links-row a:hover { color: var(--gold-lt); }
+
+    /* ═══════════════════════════════════
+       ANIMATIONS
+    ═══════════════════════════════════ */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: .1s; }
+    .reveal-d2 { transition-delay: .2s; }
+    .reveal-d3 { transition-delay: .3s; }
+    .reveal-d4 { transition-delay: .4s; }
+
+    /* ═══════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════ */
+    @media (max-width: 1100px) {
+      .features-grid { grid-template-columns: repeat(3, 1fr); }
+      .mosaic { grid-template-columns: 1fr 1.5fr 1fr; grid-template-rows: 260px 200px 280px; }
+      .mos-d { grid-column: 3; grid-row: 1 / 3; }
+      .mini-reviews { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .intro-grid, .why-inner, .story-inner, .contact-grid, .faq-cols { grid-template-columns: 1fr; }
+      .story-img-panel { clip-path: none; min-height: 320px; }
+      .story-text-panel { padding: 60px 2rem; }
+      .mosaic {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(4, 220px);
+      }
+      .mos-a,.mos-b,.mos-c,.mos-d,.mos-e,.mos-f,.mos-g,.mos-h {
+        grid-column: auto; grid-row: auto;
+      }
+      .pkg-slider { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .side-nav { display: none; }
+      .hero-stats { display: none; }
+      .hero-content { padding: 0 2rem; }
+      .hero-scroll-nudge { left: 2rem; }
+      .contact-grid { gap: 3rem; }
+    }
+    @media (max-width: 600px) {
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .mini-reviews { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .cf-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .mobile-menu {
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(8,14,9,.98);
+        z-index: 940;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        gap: 1.5rem;
+        transform: translateX(100%);
+        transition: transform .4s ease;
+      }
+      .mobile-menu.open { transform: translateX(0); }
+      .mobile-menu a {
+        font-family: 'Cinzel', serif;
+        font-size: 1.2rem; letter-spacing: 3px;
+        text-transform: uppercase; color: var(--mist);
+        text-decoration: none; padding: .5rem;
+      }
+      .mobile-menu a:hover { color: var(--gold); }
+      .booking-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- STICKY DOT NAV -->
+<nav class="side-nav" id="sideNav">
+  <div class="side-dot" data-section="hero"     data-label="Home"     onclick="scrollTo('#hero')"></div>
+  <div class="side-dot" data-section="intro"    data-label="About"    onclick="scrollTo('#intro')"></div>
+  <div class="side-dot" data-section="features" data-label="The Forest" onclick="scrollTo('#features')"></div>
+  <div class="side-dot" data-section="gallery"  data-label="Gallery"  onclick="scrollTo('#gallery')"></div>
+  <div class="side-dot" data-section="packages" data-label="Packages" onclick="scrollTo('#packages')"></div>
+  <div class="side-dot" data-section="reviews"  data-label="Reviews"  onclick="scrollTo('#reviews')"></div>
+  <div class="side-dot" data-section="contact"  data-label="Contact"  onclick="scrollTo('#contact')"></div>
+</nav>
+
+<!-- STICKY BOOKING BAR -->
+<div class="booking-bar" id="bookingBar">
+  <div class="bar-text">
+    <strong>Marybrooke Manor</strong> — Sherbrooke Forest, Dandenong Ranges
+  </div>
+  <div class="bar-actions">
+    <a class="bar-phone" href="tel:1300729436">1300 729 436</a>
+    <a class="bar-btn" href="#contact">Book a Tour</a>
+  </div>
+</div>
+
+<!-- TOP NAVBAR -->
+<header class="topnav" id="topNav">
+  <a class="logo-mark" href="#">
+    <img src="mwv-logo.webp" alt="MWV Logo" style="height: 50px; width: auto;">
+  </a>
+  <nav class="nav-links">
+    <a href="#intro">About</a>
+    <a href="#features">The Forest</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#packages">Packages</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact" class="nav-book">Book Tour</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#intro"     onclick="closeMobile()">About</a>
+  <a href="#features"  onclick="closeMobile()">The Forest</a>
+  <a href="#gallery"   onclick="closeMobile()">Gallery</a>
+  <a href="#packages"  onclick="closeMobile()">Packages</a>
+  <a href="#reviews"   onclick="closeMobile()">Reviews</a>
+  <a href="#faq"       onclick="closeMobile()">FAQ</a>
+  <a href="#contact"   onclick="closeMobile()" style="color:var(--gold)">Book Tour</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-img"></div>
+  <div class="mist-layer"></div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">Tudor</div>
+      <div class="hero-stat-lbl">Manor Style</div>
+    </div>
+    <div class="hero-stat-div"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">Forest</div>
+      <div class="hero-stat-lbl">Sherbrooke Setting</div>
+    </div>
+    <div class="hero-stat-div"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">Micro</div>
+      <div class="hero-stat-lbl">to Grand Weddings</div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <span class="hero-kicker">
+      <span class="hero-kicker-line"></span>
+      Dandenong Ranges · Sherbrooke Forest
+    </span>
+    <h1>
+      Dream Weddings
+      <em>Among Ancient Ferns</em>
+    </h1>
+    <p class="hero-desc">
+      Marybrooke Manor rests where towering mountain ash filters golden light through the Sherbrooke Forest — a Tudor manor that breathes with the rhythm of the Dandenong Ranges.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-forest">Book a Tour</a>
+      <a href="https://marybrooke.com.au/" target="_blank" class="btn-forest-fill">Visit Website</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-nudge">
+    <div class="scroll-nudge-bar"></div>
+    <span class="scroll-nudge-text">Scroll</span>
+    <div class="scroll-nudge-dot"></div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro-section" id="intro">
+  <div class="intro-grid">
+    <div class="intro-left reveal">
+      <div class="intro-img-frame"></div>
+      <img class="intro-img-main"
+        src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/marybrooke-manor-wedding.webp"
+        alt="Marybrooke Manor Wedding"/>
+      <div class="intro-img-caption">Sherbrooke Forest, Dandenong Ranges</div>
+    </div>
+    <div class="intro-right reveal reveal-d2">
+      <div class="intro-eyebrow">Melbourne Wedding Venues</div>
+      <h2>A Tudor Manor <em>Alive With the Forest</em></h2>
+      <p>
+        Weddings at Marybrooke Manor are always so special — tucked away in the magical edges of Sherbrooke Forest. The forest setting creates a unique backdrop for both your ceremony, reception, and every stolen moment in between.
+      </p>
+      <p>
+        Marybrooke Manor offers multiple wedding packages, from intimate micro-weddings to grand receptions with onsite accommodation. Whatever your vision, we create an unforgettable, uniquely personal celebration.
+      </p>
+      <p>
+        The Tudor-style manor leans into the forest — windows catching stray beams of light, gardens folding into the wild. It is a place that moves with the day, carving paths, catching moments, hiding quiet corners just for you.
+      </p>
+      <a href="https://marybrooke.com.au/" target="_blank" class="intro-link">Visit Marybrooke Manor</a>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="diag-divider from-void"></div>
+
+<!-- FOREST FEATURES -->
+<section class="features-section" id="features">
+  <div class="features-header reveal">
+    <span class="feat-eyebrow">Sherbrooke Forest</span>
+    <h2>What the Forest <em>Gives Your Wedding</em></h2>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card reveal">
+      <span class="feat-icon">🌿</span>
+      <h4>Filtered Light</h4>
+      <p>Mountain ash trees filter sunlight throughout the day, producing changing moods and shadows for ceremony timing and photography.</p>
+    </div>
+    <div class="feat-card reveal reveal-d1">
+      <span class="feat-icon">🦋</span>
+      <h4>Fern Gully Alcoves</h4>
+      <p>Natural fern alcoves are perfect for intimate gatherings or candid photo spots with the richest forest floor textures as backdrop.</p>
+    </div>
+    <div class="feat-card reveal reveal-d2">
+      <span class="feat-icon">🌧️</span>
+      <h4>Natural Shelter</h4>
+      <p>Clearings and sheltered areas allow ceremonies to continue without interruption — natural cover from rain or strong sun.</p>
+    </div>
+    <div class="feat-card reveal reveal-d3">
+      <span class="feat-icon">🎵</span>
+      <h4>Sound Absorption</h4>
+      <p>Forest sound absorbs external noise, dramatically improving the clarity of live music and the intimacy of spoken vows.</p>
+    </div>
+    <div class="feat-card reveal reveal-d4">
+      <span class="feat-icon">🌡️</span>
+      <h4>Forest Microclimate</h4>
+      <p>The Dandenong Ranges microclimate moderates temperature, keeping outdoor events comfortable even in cooler months.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="diag-divider to-void"></div>
+
+<!-- STORY — diagonal image -->
+<section class="story-section">
+  <div class="story-inner">
+    <div class="story-text-panel reveal">
+      <span class="story-eyebrow">Why Choose Marybrooke</span>
+      <h2>Forest and Manor, <em>Working as One</em></h2>
+      <ul class="story-bullets">
+        <li>Garden views with ceremonies and cocktails under the trees — multiple angles for photos appearing naturally.</li>
+        <li>Indoor rooms and hallways give full control when weather shifts — comfort meets the outdoors seamlessly.</li>
+        <li>Onsite accommodation keeps family and wedding parties close while preserving privacy.</li>
+        <li>Catering and drinks set up so guests move easily, bumping into friends without bottlenecks.</li>
+        <li>Staff familiar with forested grounds help with timing, guest movement, and leveraging slopes and paths.</li>
+      </ul>
+      <a href="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/2025-Marybrooke-Wedding-Package.pdf" target="_blank" class="intro-link">Download Wedding Pack</a>
+    </div>
+    <div class="story-img-panel reveal reveal-d2">
+      <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/09/14-MichaelBriggsPhotography4-3.jpg" alt="Marybrooke Manor Forest Wedding"/>
+      <div class="story-img-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY — irregular mosaic -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header reveal">
+    <span class="gal-eyebrow">Visual Stories</span>
+    <h2>Through the <em>Canopy</em></h2>
+  </div>
+  <div class="mosaic">
+    <div class="mos mos-a">
+      <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/marybrooke-manor-wedding-receptions13-1.jpg-1.webp" alt="Reception"/>
+      <div class="mos-overlay"></div>
+    </div>
+    <div class="mos mos-b">
+      <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/marybrooke-manor-wedding-receptionsImmerse-Photography-Marybrooke-Manor-Weddings029-1024x682-1.jpg-1.webp" alt="Wedding"/>
+      <div class="mos-overlay"></div>
+    </div>
+    <div class="mos mos-c">
+      <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/DC-165_websize.jpg-1.webp" alt="Ceremony"/>
+      <div class="mos-overlay"></div>
+    </div>
+    <div class="mos mos-d">
+      <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/marybrooke-manor-entrance.jpg.webp" alt="Manor Entrance"/>
+      <div class="mos-overlay"></div>
+    </div>
+    <div class="mos mos-e">
+      <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/marybrooke-manor-wedding-receptionsSPARE-page-18-photo-1-1024x683-1.jpg-1-1.webp" alt="Reception Hall"/>
+      <div class="mos-overlay"></div>
+    </div>
+    <div class="mos mos-f">
+      <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/MelbourneWeddingVenueSparklers1-683x1024.jpg" alt="Sparklers"/>
+      <div class="mos-overlay"></div>
+    </div>
+    <div class="mos mos-g">
+      <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/marybrooke-manor-wedding.webp" alt="Forest Wedding"/>
+      <div class="mos-overlay"></div>
+    </div>
+    <div class="mos mos-h">
+      <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/09/14-MichaelBriggsPhotography4-3.jpg" alt="Photography"/>
+      <div class="mos-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES — horizontal slider cards -->
+<section class="packages-section" id="packages">
+  <div class="pkg-header reveal">
+    <span class="pkg-eyebrow">Tailored to Your Vision</span>
+    <h2>Packages &amp; <em>Pricing</em></h2>
+  </div>
+  <div class="pkg-slider-wrap">
+    <div class="pkg-slider reveal">
+      <!-- Package 1 -->
+      <div class="pkg-slide">
+        <div class="pkg-number">01</div>
+        <span class="pkg-slide-icon">🌿</span>
+        <div class="pkg-slide-name">Wedding Package</div>
+        <div class="pkg-price">$1,200</div>
+        <div class="pkg-price-note">per person · all inclusive</div>
+        <hr class="pkg-hr"/>
+        <ul class="pkg-list">
+          <li>Budget Development</li>
+          <li>Venue Selection</li>
+          <li>Guest Transport</li>
+          <li>Music Selection</li>
+          <li>Photo Gallery Access</li>
+        </ul>
+        <a href="https://marybrooke.com.au/" target="_blank" class="btn-pkg-forest">Get Started</a>
+      </div>
+      <!-- Package 2 — Featured -->
+      <div class="pkg-slide featured">
+        <div class="pkg-featured-tag">Most Popular</div>
+        <div class="pkg-number">02</div>
+        <span class="pkg-slide-icon">🏡</span>
+        <div class="pkg-slide-name">Function Package</div>
+        <div class="pkg-price">$1,200</div>
+        <div class="pkg-price-note">per person · all inclusive</div>
+        <hr class="pkg-hr"/>
+        <ul class="pkg-list">
+          <li>Budget Development</li>
+          <li>Venue Selection</li>
+          <li>Guest Transport</li>
+          <li>Music Selection</li>
+          <li>Photo Gallery Access</li>
+        </ul>
+        <a href="https://marybrooke.com.au/" target="_blank" class="btn-pkg-gold">Get Started</a>
+      </div>
+      <!-- Package 3 -->
+      <div class="pkg-slide">
+        <div class="pkg-number">03</div>
+        <span class="pkg-slide-icon">🌲</span>
+        <div class="pkg-slide-name">Venue Hire Package</div>
+        <div class="pkg-price">$1,200</div>
+        <div class="pkg-price-note">per person · all inclusive</div>
+        <hr class="pkg-hr"/>
+        <ul class="pkg-list">
+          <li>Budget Development</li>
+          <li>Venue Selection</li>
+          <li>Guest Transport</li>
+          <li>Music Selection</li>
+          <li>Photo Gallery Access</li>
+        </ul>
+        <a href="https://marybrooke.com.au/" target="_blank" class="btn-pkg-forest">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS — large pull quote + mini grid -->
+<section class="reviews-section" id="reviews">
+  <div class="container-lg position-relative">
+    <div class="reviews-header reveal">
+      <span class="rev-eyebrow">What Our Couples Say</span>
+      <h2>Voices from the <em>Forest</em></h2>
+    </div>
+
+    <!-- Large quote carousel -->
+    <div class="quote-stage reveal">
+      <span class="big-quotemark">"</span>
+      <div class="quote-stars" id="quoteStars">★★★★★</div>
+      <p class="quote-main-text" id="quoteText">
+        We got married at Marybrooke almost a year ago and we still talk about it — and have guests talk about how amazing everything was! We couldn't recommend it enough!
+      </p>
+      <span class="quote-author-name" id="quoteAuthor">Kaitlin Shaw</span>
+      <span class="quote-author-detail" id="quoteDetail">Married at Marybrooke Manor · Dandenong Ranges</span>
+      <div class="quote-dots" id="quoteDots"></div>
+    </div>
+
+    <!-- Mini reviews -->
+    <div class="mini-reviews reveal">
+      <div class="mini-rev">
+        <div class="mini-stars">★★★★★</div>
+        <p class="mini-text">"Marybrooke Manor is a stunning venue. Deborah and Andrew are truly passionate and deeply care for each couple. We had an incredible experience and are extremely thankful."</p>
+        <div class="mini-name">Coral Long</div>
+      </div>
+      <div class="mini-rev">
+        <div class="mini-stars">★★★★★</div>
+        <p class="mini-text">"Andrew and Debbie were fantastic, especially as we were planning from interstate. Our guests gave such glowing reviews. We were so happy to have had our special day at the Manor."</p>
+        <div class="mini-name">Tessa Mortlock</div>
+      </div>
+      <div class="mini-rev">
+        <div class="mini-stars">★★★★★</div>
+        <p class="mini-text">"Stunning wedding venue! Andrew, Deborah and all the staff were very professional and easy to work with. Food was delicious and big servings! No one got hungry that night. It was a blast!"</p>
+        <div class="mini-name">Danna Avanzado</div>
+      </div>
+      <div class="mini-rev">
+        <div class="mini-stars">★★★★★</div>
+        <p class="mini-text">"The gardens were so beautiful both in sun and rain. Deborah and Andrew made lots of suggestions to make our day incredible despite the rain. Fantastic team through and through."</p>
+        <div class="mini-name">Hannah Inman</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE — features list -->
+<section class="why-section">
+  <div class="why-inner">
+    <div class="why-img reveal">
+      <img src="https://melbourneweddingvenues.com.au/wp-content/uploads/2025/08/marybrooke-manor-wedding-receptions13-1.jpg-1.webp" alt="Marybrooke Venue"/>
+      <div class="why-img-badge">
+        <div class="why-badge-num">∞</div>
+        <div class="why-badge-txt">Micro to Grand<br/>Weddings</div>
+      </div>
+    </div>
+    <div class="why-text reveal reveal-d2">
+      <span class="why-eyebrow">Begin Planning Today</span>
+      <h2>Booking a Tour Reveals<br/><em>What Words Cannot</em></h2>
+      <ul class="why-list">
+        <li class="why-item">
+          <span class="why-item-icon">🌄</span>
+          <div class="why-item-body">
+            <div class="why-item-title">Garden Views</div>
+            <div class="why-item-desc">Ceremonies and cocktails under the trees — multiple photo angles appear naturally without arrangement.</div>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-item-icon">🏠</span>
+          <div class="why-item-body">
+            <div class="why-item-title">Inside Moves</div>
+            <div class="why-item-desc">Tudor rooms and hallways give full control when the weather acts up — comfort meets the outdoors.</div>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-item-icon">🛏️</span>
+          <div class="why-item-body">
+            <div class="why-item-title">Sleep Close</div>
+            <div class="why-item-desc">Onsite accommodation keeps family and wedding parties near the action while preserving privacy.</div>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-item-icon">🍽️</span>
+          <div class="why-item-body">
+            <div class="why-item-title">Flow of Food</div>
+            <div class="why-item-desc">Catering and drinks set up so guests move easily, bumping into friends without bottlenecks.</div>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-item-icon">🗺️</span>
+          <div class="why-item-body">
+            <div class="why-item-title">Guided Hands</div>
+            <div class="why-item-desc">Staff familiar with the forested grounds guide timing, guest flow, and use of every scenic slope and path.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="faq-wrap">
+    <div class="faq-header reveal">
+      <span class="faq-eyebrow">Common Questions</span>
+      <h2>Everything You <em>Need to Know</em></h2>
+    </div>
+    <div class="faq-cols reveal">
+      <div>
+        <div class="faq-entry open">
+          <div class="faq-q">
+            <span class="faq-q-text">What makes Marybrooke Manor unique?</span>
+            <span class="faq-q-arrow">+</span>
+          </div>
+          <div class="faq-a">Marybrooke Manor is a Tudor-style manor nestled in the Sherbrooke Forest in the Dandenong Ranges. The combination of historic architecture, ancient ferns, filtered forest light, and onsite accommodation makes it unlike any other venue in Melbourne.</div>
+        </div>
+        <div class="faq-entry">
+          <div class="faq-q">
+            <span class="faq-q-text">Can we host micro-weddings here?</span>
+            <span class="faq-q-arrow">+</span>
+          </div>
+          <div class="faq-a">Absolutely. Marybrooke Manor offers packages from intimate micro-weddings all the way to grand receptions with accommodation for your guests — completely flexible to your vision and budget.</div>
+        </div>
+        <div class="faq-entry">
+          <div class="faq-q">
+            <span class="faq-q-text">Is accommodation available for guests?</span>
+            <span class="faq-q-arrow">+</span>
+          </div>
+          <div class="faq-a">Yes! Onsite accommodation is available for the wedding party and guests, making Marybrooke a perfect destination wedding experience. Guests can stay close to the action in the heart of the forest.</div>
+        </div>
+        <div class="faq-entry">
+          <div class="faq-q">
+            <span class="faq-q-text">Where is Marybrooke Manor located?</span>
+            <span class="faq-q-arrow">+</span>
+          </div>
+          <div class="faq-a">Marybrooke Manor is tucked into the edges of Sherbrooke Forest in the Dandenong Ranges, Victoria — a magical forest setting that creates a truly unique backdrop for weddings.</div>
+        </div>
+      </div>
+      <div>
+        <div class="faq-entry">
+          <div class="faq-q">
+            <span class="faq-q-text">How does the forest affect the wedding day?</span>
+            <span class="faq-q-arrow">+</span>
+          </div>
+          <div class="faq-a">The forest creates changing moods of light throughout the day for ceremony timing and photography. Fern gullies offer natural alcoves, forest sound improves the clarity of live music, and seasonal shifts in leaf colour and mist can be used to set atmospheres.</div>
+        </div>
+        <div class="faq-entry">
+          <div class="faq-q">
+            <span class="faq-q-text">Can we plan from interstate or overseas?</span>
+            <span class="faq-q-arrow">+</span>
+          </div>
+          <div class="faq-a">Yes! Many couples plan their Marybrooke wedding from interstate or even overseas. Deborah and Andrew respond promptly to all enquiries and the team ensures every detail is handled seamlessly from afar.</div>
+        </div>
+        <div class="faq-entry">
+          <div class="faq-q">
+            <span class="faq-q-text">What happens if it rains on our wedding day?</span>
+            <span class="faq-q-arrow">+</span>
+          </div>
+          <div class="faq-a">Marybrooke Manor is beautiful in both sun and rain. The Tudor manor provides elegant indoor spaces, and the team has experience making suggestions to keep every element of the day magical regardless of weather.</div>
+        </div>
+        <div class="faq-entry">
+          <div class="faq-q">
+            <span class="faq-q-text">How do we download the wedding package?</span>
+            <span class="faq-q-arrow">+</span>
+          </div>
+          <div class="faq-a">You can download the Marybrooke Wedding Information Pack directly from our website or via the link provided on this page. It covers all packages, pricing, and venue details in full.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-bg"></div>
+  <div class="contact-content">
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <span class="contact-eyebrow">Begin Your Story</span>
+        <h2>Let the Forest<br/><em>Plan Your Day</em></h2>
+        <p>Booking a tour at Marybrooke Manor reveals subtleties that are hard to communicate in words. Come see how sunlight moves through the ferns, how garden alcoves catch perfect angles — and feel the rhythm of the Dandenong Ranges become your own.</p>
+        <div class="contact-info-block">
+          <div class="ci-row">
+            <span class="ci-icon">📞</span>
+            <div>
+              <span class="ci-label">Phone</span>
+              <span class="ci-val"><a href="tel:1300729436">1300 729 436</a></span>
+            </div>
+          </div>
+          <div class="ci-row">
+            <span class="ci-icon">✉️</span>
+            <div>
+              <span class="ci-label">Email</span>
+              <span class="ci-val"><a href="mailto:info@mwv.au">info@mwv.au</a></span>
+            </div>
+          </div>
+          <div class="ci-row">
+            <span class="ci-icon">📍</span>
+            <div>
+              <span class="ci-label">Location</span>
+              <span class="ci-val">Sherbrooke Forest, Dandenong Ranges VIC</span>
+            </div>
+          </div>
+          <div class="ci-row">
+            <span class="ci-icon">🌐</span>
+            <div>
+              <span class="ci-label">Website</span>
+              <span class="ci-val"><a href="https://marybrooke.com.au/" target="_blank">marybrooke.com.au</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal reveal-d2">
+        <form>
+          <div class="cf-row">
+            <div class="cf-field">
+              <label>First Name</label>
+              <input type="text" placeholder="Your first name"/>
+            </div>
+            <div class="cf-field">
+              <label>Last Name</label>
+              <input type="text" placeholder="Your last name"/>
+            </div>
+          </div>
+          <div class="cf-row">
+            <div class="cf-field">
+              <label>Email Address</label>
+              <input type="email" placeholder="your@email.com"/>
+            </div>
+            <div class="cf-field">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="Your number"/>
+            </div>
+          </div>
+          <div class="cf-row">
+            <div class="cf-field">
+              <label>Wedding Date</label>
+              <input type="text" placeholder="Approximate date or season"/>
+            </div>
+            <div class="cf-field">
+              <label>Wedding Style</label>
+              <select>
+                <option value="" disabled selected>Select type</option>
+                <option>Micro Wedding</option>
+                <option>Intimate Gathering</option>
+                <option>Full Reception</option>
+                <option>Destination Wedding</option>
+              </select>
+            </div>
+          </div>
+          <div class="cf-field">
+            <label>Tell Us Your Vision</label>
+            <textarea rows="3" placeholder="Describe your dream day among the ferns…"></textarea>
+          </div>
+          <button type="submit" class="btn-submit-forest">Send Enquiry to Marybrooke</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Marybrooke Manor</div>
+      <span class="footer-brand-sub">Sherbrooke Forest · Dandenong Ranges · Melbourne</span>
+      <p class="footer-desc">A Tudor manor where towering ferns and mountain ash filter the light — and love stories unfold in the wild heart of the Dandenong Ranges.</p>
+    </div>
+    <div>
+      <div class="footer-col">
+        <span class="footer-col-head">Explore</span>
+        <ul>
+          <li><a href="#intro">About the Manor</a></li>
+          <li><a href="#features">The Forest</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col">
+        <span class="footer-col-head">Venue Types</span>
+        <ul>
+          <li><a href="#">Forest Wedding</a></li>
+          <li><a href="#">Destination Wedding</a></li>
+          <li><a href="#">Garden Wedding</a></li>
+          <li><a href="#">Micro Wedding</a></li>
+          <li><a href="#">Heritage Wedding</a></li>
+          <li><a href="#">Intimate Wedding</a></li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col">
+        <span class="footer-col-head">Contact</span>
+        <ul>
+          <li><a href="tel:1300729436">1300 729 436</a></li>
+          <li><a href="mailto:info@mwv.au">info@mwv.au</a></li>
+          <li><a href="https://marybrooke.com.au/" target="_blank">marybrooke.com.au</a></li>
+          <li><a href="https://marybrooke.com.au/book-a-tour/" target="_blank">Book a Tour</a></li>
+          <li><a href="https://melbourneweddingvenues.com.au/" target="_blank">MWV Group</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Marybrooke Manor &amp; Melbourne Wedding Venues — All Rights Reserved.</span>
+    <div class="footer-links-row">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="https://melbourneweddingvenues.com.au/" target="_blank">MWV</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  /* ─── Scroll reveal ─── */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ─── Navbar scroll ─── */
+  const topNav = document.getElementById('topNav');
+  const bookBar = document.getElementById('bookingBar');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    topNav.classList.toggle('scrolled', y > 60);
+    bookBar.classList.toggle('visible', y > 400);
+    updateDots();
+  });
+
+  /* ─── Side dot nav ─── */
+  const sections = ['hero','intro','features','gallery','packages','reviews','contact'];
+  function updateDots() {
+    const scrollY = window.scrollY + window.innerHeight / 2;
+    let active = sections[0];
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= scrollY) active = id;
+    });
+    document.querySelectorAll('.side-dot').forEach(dot => {
+      dot.classList.toggle('active', dot.dataset.section === active);
+    });
+  }
+  function scrollTo(sel) {
+    const el = document.querySelector(sel);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+  updateDots();
+
+  /* ─── Mobile menu ─── */
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  /* ─── Quote carousel ─── */
+  const quotes = [
+    { text: "We got married at Marybrooke almost a year ago and we still talk about it — and have guests talk about how amazing everything was! We couldn't recommend it enough!", author: "Kaitlin Shaw", detail: "Married at Marybrooke Manor" },
+    { text: "Had an amazing experience. Everything from planning the wedding to on the day ran very smoothly. Every time we asked a question we got an answer pretty quickly.", author: "Peta Seller", detail: "Married at Marybrooke Manor" },
+    { text: "Wonderful place for a destination wedding with accommodation available for guests. Can't wait to go back for high tea — absolutely loved the whole experience.", author: "Yvette Vidal", detail: "Married at Marybrooke Manor · Dandenong Ranges" },
+    { text: "Deborah and Andrew made lots of suggestions to make our day incredible despite rain. The gardens were so beautiful both in sun and rain. Fantastic team.", author: "Hannah Inman", detail: "Married at Marybrooke Manor" },
+  ];
+  let currentQ = 0;
+  const qText = document.getElementById('quoteText');
+  const qAuthor = document.getElementById('quoteAuthor');
+  const qDetail = document.getElementById('quoteDetail');
+  const qDots = document.getElementById('quoteDots');
+
+  function renderDots() {
+    qDots.innerHTML = '';
+    quotes.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'qdot' + (i === currentQ ? ' active' : '');
+      d.onclick = () => goTo(i);
+      qDots.appendChild(d);
+    });
+  }
+  function goTo(i) {
+    currentQ = i;
+    qText.style.opacity = '0';
+    setTimeout(() => {
+      qText.textContent = quotes[i].text;
+      qAuthor.textContent = quotes[i].author;
+      qDetail.textContent = quotes[i].detail;
+      qText.style.opacity = '1';
+    }, 200);
+    renderDots();
+  }
+  renderDots();
+  setInterval(() => goTo((currentQ + 1) % quotes.length), 5000);
+
+  /* ─── FAQ ─── */
+  document.querySelectorAll('.faq-entry').forEach(entry => {
+    entry.querySelector('.faq-q').addEventListener('click', () => {
+      const open = entry.classList.contains('open');
+      document.querySelectorAll('.faq-entry.open').forEach(e => e.classList.remove('open'));
+      if (!open) entry.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
